@@ -1,0 +1,1499 @@
+{
+  "connections": 1000,
+  "openAtEnd": 1000,
+  "closes": {
+    "1012": 496
+  },
+  "openFailuresWhileReconnecting": 0,
+  "reconnects": 496,
+  "reconnectMs": {
+    "p50": 2032,
+    "p95": 3365,
+    "max": 3519
+  },
+  "messages": 207,
+  "createFailures": 0,
+  "createErrors": [],
+  "messagesShort": [
+    "2026-11-20T13:06:56.993Z delivered 504 of 1000 open"
+  ],
+  "deliveredOfOpen": "206504 of 206828",
+  "closeTimeline": [
+    [
+      "2026-11-20T13:06:57.110Z",
+      1012
+    ],
+    [
+      "2026-11-20T13:06:57.114Z",
+      1012
+    ],
+    [
+      "2026-11-20T13:06:57.114Z",
+      1012
+    ],
+    "...",
+    [
+      "2026-11-20T13:06:57.142Z",
+      1012
+    ],
+    [
+      "2026-11-20T13:06:57.142Z",
+      1012
+    ],
+    [
+      "2026-11-20T13:06:57.142Z",
+      1012
+    ]
+  ],
+  "perMessage": [
+    {
+      "sentAt": "2026-11-20T13:06:32.236Z",
+      "id": "6b0045d8bc46b7000144f48e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:33.368Z",
+      "id": "6b0045d9af47c10001c721d1",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:34.488Z",
+      "id": "6b0045dabc46b7000144f493",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:35.556Z",
+      "id": "6b0045dbbc46b7000144f499",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:36.625Z",
+      "id": "6b0045dcaf47c10001c721d8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:37.695Z",
+      "id": "6b0045ddaf47c10001c721da",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:38.766Z",
+      "id": "6b0045debc46b7000144f49e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:39.841Z",
+      "id": "6b0045dfaf47c10001c721dd",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:40.910Z",
+      "id": "6b0045e0bc46b7000144f4a3",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:41.974Z",
+      "id": "6b0045e1bc46b7000144f4a7",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:43.049Z",
+      "id": "6b0045e3af47c10001c721e4",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:44.114Z",
+      "id": "6b0045e4af47c10001c721e6",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:45.178Z",
+      "id": "6b0045e5af47c10001c721ea",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:46.241Z",
+      "id": "6b0045e6af47c10001c721eb",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:47.305Z",
+      "id": "6b0045e7af47c10001c721ee",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:48.370Z",
+      "id": "6b0045e8af47c10001c721f0",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:49.436Z",
+      "id": "6b0045e9bc46b7000144f4b8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:50.521Z",
+      "id": "6b0045eabc46b7000144f4b9",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:51.636Z",
+      "id": "6b0045ebbc46b7000144f4be",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:52.697Z",
+      "id": "6b0045ecbc46b7000144f4c1",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:53.757Z",
+      "id": "6b0045edaf47c10001c721fa",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:54.830Z",
+      "id": "6b0045eebc46b7000144f4c5",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:55.924Z",
+      "id": "6b0045efaf47c10001c72201",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:06:56.993Z",
+      "id": "6b0045f1bc46b7000144f4ce",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 504
+    },
+    {
+      "sentAt": "2026-11-20T13:06:59.607Z",
+      "id": "6b0045f5af47c10001c723fb",
+      "error": null,
+      "openAtSend": 828,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:02.855Z",
+      "id": "6b0045f8af47c10001c72413",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:05.990Z",
+      "id": "6b0045fbaf47c10001c72423",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:08.977Z",
+      "id": "6b0045fdaf47c10001c72435",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:11.667Z",
+      "id": "6b0045ffaf47c10001c7243e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:12.798Z",
+      "id": "6b004600af47c10001c72444",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:13.906Z",
+      "id": "6b0046028591b000017742b0",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:15.109Z",
+      "id": "6b0046038591b000017742b4",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:16.155Z",
+      "id": "6b0046048591b000017742b8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:17.207Z",
+      "id": "6b004605af47c10001c72452",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:18.280Z",
+      "id": "6b0046068591b000017742bd",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:19.321Z",
+      "id": "6b004607af47c10001c72456",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:20.388Z",
+      "id": "6b004608af47c10001c7245b",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:21.452Z",
+      "id": "6b004609af47c10001c72461",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:22.518Z",
+      "id": "6b00460aaf47c10001c72466",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:23.586Z",
+      "id": "6b00460b8591b000017742cb",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:24.635Z",
+      "id": "6b00460caf47c10001c7246b",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:25.697Z",
+      "id": "6b00460daf47c10001c72472",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:26.762Z",
+      "id": "6b00460eaf47c10001c72473",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:27.823Z",
+      "id": "6b00460faf47c10001c72477",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:28.885Z",
+      "id": "6b004610af47c10001c72479",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:29.944Z",
+      "id": "6b0046118591b000017742df",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:30.993Z",
+      "id": "6b004613af47c10001c72483",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:32.070Z",
+      "id": "6b0046148591b000017742e5",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:33.126Z",
+      "id": "6b0046158591b000017742ea",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:34.220Z",
+      "id": "6b0046168591b000017742f1",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:35.301Z",
+      "id": "6b0046178591b000017742f2",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:36.344Z",
+      "id": "6b0046188591b000017742f5",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:37.392Z",
+      "id": "6b004619af47c10001c72491",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:38.470Z",
+      "id": "6b00461a8591b000017742f8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:39.549Z",
+      "id": "6b00461b8591b000017742fb",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:40.617Z",
+      "id": "6b00461c8591b000017742ff",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:41.707Z",
+      "id": "6b00461d8591b00001774304",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:42.746Z",
+      "id": "6b00461e8591b00001774306",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:43.790Z",
+      "id": "6b00461faf47c10001c7249e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:44.857Z",
+      "id": "6b004620af47c10001c724a2",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:45.931Z",
+      "id": "6b0046218591b0000177430f",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:46.973Z",
+      "id": "6b004622af47c10001c724a8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:48.044Z",
+      "id": "6b004624af47c10001c724aa",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:49.144Z",
+      "id": "6b0046258591b00001774318",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:50.205Z",
+      "id": "6b0046268591b00001774319",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:51.244Z",
+      "id": "6b0046278591b0000177431e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:52.294Z",
+      "id": "6b004628af47c10001c724b3",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:53.364Z",
+      "id": "6b0046298591b00001774322",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:54.404Z",
+      "id": "6b00462a8591b00001774324",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:55.447Z",
+      "id": "6b00462baf47c10001c724b7",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:56.516Z",
+      "id": "6b00462caf47c10001c724ba",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:57.579Z",
+      "id": "6b00462daf47c10001c724bb",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:58.645Z",
+      "id": "6b00462eaf47c10001c724bd",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:07:59.711Z",
+      "id": "6b00462f8591b0000177432f",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:00.756Z",
+      "id": "6b0046308591b00001774331",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:01.795Z",
+      "id": "6b0046318591b00001774334",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:02.834Z",
+      "id": "6b004632af47c10001c724c6",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:03.900Z",
+      "id": "6b004633af47c10001c724ca",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:04.976Z",
+      "id": "6b0046358591b0000177433a",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:06.084Z",
+      "id": "6b0046368591b0000177433e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:07.256Z",
+      "id": "6b0046378591b00001774340",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:08.385Z",
+      "id": "6b0046388591b00001774343",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:09.490Z",
+      "id": "6b004639af47c10001c724d6",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:10.559Z",
+      "id": "6b00463a8591b00001774348",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:11.672Z",
+      "id": "6b00463b8591b00001774349",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:12.785Z",
+      "id": "6b00463c8591b0000177434c",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:13.876Z",
+      "id": "6b00463d8591b0000177434e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:14.938Z",
+      "id": "6b00463e8591b00001774351",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:15.995Z",
+      "id": "6b004640af47c10001c724e8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:17.068Z",
+      "id": "6b0046418591b00001774356",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:18.126Z",
+      "id": "6b0046428591b00001774359",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:19.167Z",
+      "id": "6b0046438591b0000177435d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:20.203Z",
+      "id": "6b0046448591b00001774361",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:21.256Z",
+      "id": "6b004645af47c10001c724fb",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:22.324Z",
+      "id": "6b0046468591b00001774365",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:23.371Z",
+      "id": "6b004647af47c10001c724fe",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:24.438Z",
+      "id": "6b004648af47c10001c724ff",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:25.501Z",
+      "id": "6b004649af47c10001c72504",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:26.570Z",
+      "id": "6b00464aaf47c10001c72508",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:27.643Z",
+      "id": "6b00464b8591b00001774375",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:28.685Z",
+      "id": "6b00464caf47c10001c7250c",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:29.774Z",
+      "id": "6b00464daf47c10001c72510",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:30.851Z",
+      "id": "6b00464e8591b0000177437b",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:31.913Z",
+      "id": "6b00464f8591b0000177437e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:32.956Z",
+      "id": "6b0046508591b0000177437f",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:34.008Z",
+      "id": "6b004652af47c10001c72517",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:35.075Z",
+      "id": "6b0046538591b00001774382",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:36.120Z",
+      "id": "6b0046548591b00001774386",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:37.169Z",
+      "id": "6b004655af47c10001c7251d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:38.243Z",
+      "id": "6b0046568591b0000177438c",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:39.282Z",
+      "id": "6b0046578591b00001774391",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:40.331Z",
+      "id": "6b004658af47c10001c72524",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:41.405Z",
+      "id": "6b0046598591b00001774396",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:42.442Z",
+      "id": "6b00465a8591b00001774397",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:43.512Z",
+      "id": "6b00465baf47c10001c7252d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:44.579Z",
+      "id": "6b00465caf47c10001c7252e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:45.648Z",
+      "id": "6b00465d8591b000017743a0",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:46.687Z",
+      "id": "6b00465e8591b000017743a3",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:47.728Z",
+      "id": "6b00465f8591b000017743a5",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:48.767Z",
+      "id": "6b0046608591b000017743a7",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:49.808Z",
+      "id": "6b0046618591b000017743aa",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:50.847Z",
+      "id": "6b004662af47c10001c7253c",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:51.978Z",
+      "id": "6b0046638591b000017743ae",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:53.020Z",
+      "id": "6b0046658591b000017743b0",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:54.057Z",
+      "id": "6b0046668591b000017743b2",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:55.102Z",
+      "id": "6b004667af47c10001c72545",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:56.170Z",
+      "id": "6b0046688591b000017743b7",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:57.221Z",
+      "id": "6b004669af47c10001c72548",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:58.283Z",
+      "id": "6b00466a8591b000017743bc",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:08:59.323Z",
+      "id": "6b00466baf47c10001c7254e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:00.388Z",
+      "id": "6b00466caf47c10001c72554",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:01.453Z",
+      "id": "6b00466daf47c10001c72556",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:02.534Z",
+      "id": "6b00466eaf47c10001c72559",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:03.616Z",
+      "id": "6b00466f8591b000017743c5",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:04.655Z",
+      "id": "6b0046708591b000017743c7",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:05.695Z",
+      "id": "6b0046718591b000017743c8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:06.736Z",
+      "id": "6b004672af47c10001c72560",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:07.804Z",
+      "id": "6b004673af47c10001c72563",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:08.883Z",
+      "id": "6b0046748591b000017743d0",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:09.971Z",
+      "id": "6b004675af47c10001c72566",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:11.058Z",
+      "id": "6b0046778591b000017743df",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:12.183Z",
+      "id": "6b004678af47c10001c7256a",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:13.260Z",
+      "id": "6b004679af47c10001c7256c",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:14.344Z",
+      "id": "6b00467a8591b000017743e5",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:15.485Z",
+      "id": "6b00467baf47c10001c72573",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:16.554Z",
+      "id": "6b00467caf47c10001c72576",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:17.639Z",
+      "id": "6b00467daf47c10001c7257d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:18.705Z",
+      "id": "6b00467eaf47c10001c7257e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:19.790Z",
+      "id": "6b00467faf47c10001c72582",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:20.862Z",
+      "id": "6b0046808591b000017743f8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:21.974Z",
+      "id": "6b0046828591b000017743fb",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:23.096Z",
+      "id": "6b004683af47c10001c7258a",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:24.174Z",
+      "id": "6b0046848591b00001774401",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:25.279Z",
+      "id": "6b004685af47c10001c7258d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:26.361Z",
+      "id": "6b004686af47c10001c72590",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:27.434Z",
+      "id": "6b0046878591b0000177440b",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:28.556Z",
+      "id": "6b0046888591b0000177440e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:29.705Z",
+      "id": "6b004689af47c10001c7259a",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:30.807Z",
+      "id": "6b00468a8591b00001774411",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:31.861Z",
+      "id": "6b00468b8591b00001774413",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:32.919Z",
+      "id": "6b00468c8591b00001774417",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:33.961Z",
+      "id": "6b00468daf47c10001c725a1",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:35.026Z",
+      "id": "6b00468faf47c10001c725a4",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:36.090Z",
+      "id": "6b004690af47c10001c725a8",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:37.167Z",
+      "id": "6b0046918591b0000177441d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:38.211Z",
+      "id": "6b004692af47c10001c725ac",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:39.275Z",
+      "id": "6b004693af47c10001c725ae",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:40.341Z",
+      "id": "6b004694af47c10001c725af",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:41.410Z",
+      "id": "6b0046958591b00001774425",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:42.456Z",
+      "id": "6b0046968591b00001774426",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:43.561Z",
+      "id": "6b0046978591b00001774427",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:44.603Z",
+      "id": "6b0046988591b00001774429",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:45.653Z",
+      "id": "6b004699af47c10001c725b7",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:46.715Z",
+      "id": "6b00469aaf47c10001c725bc",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:47.785Z",
+      "id": "6b00469b8591b0000177442d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:48.825Z",
+      "id": "6b00469c8591b00001774431",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:49.888Z",
+      "id": "6b00469d8591b00001774435",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:50.926Z",
+      "id": "6b00469e8591b0000177443b",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:51.969Z",
+      "id": "6b00469f8591b0000177443f",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:53.009Z",
+      "id": "6b0046a1af47c10001c725c6",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:54.074Z",
+      "id": "6b0046a2af47c10001c725cb",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:55.148Z",
+      "id": "6b0046a38591b00001774447",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:56.188Z",
+      "id": "6b0046a48591b0000177444c",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:57.227Z",
+      "id": "6b0046a58591b0000177444d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:58.268Z",
+      "id": "6b0046a68591b00001774450",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:09:59.329Z",
+      "id": "6b0046a78591b0000177445b",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:00.368Z",
+      "id": "6b0046a88591b0000177445d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:01.408Z",
+      "id": "6b0046a98591b00001774461",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:02.448Z",
+      "id": "6b0046aaaf47c10001c725de",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:03.515Z",
+      "id": "6b0046abaf47c10001c725e2",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:04.582Z",
+      "id": "6b0046acaf47c10001c725e4",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:05.657Z",
+      "id": "6b0046ad8591b0000177446b",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:06.711Z",
+      "id": "6b0046ae8591b0000177446e",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:07.758Z",
+      "id": "6b0046af8591b00001774472",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:08.816Z",
+      "id": "6b0046b08591b00001774475",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:09.857Z",
+      "id": "6b0046b18591b00001774479",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:10.896Z",
+      "id": "6b0046b2af47c10001c725ef",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:11.961Z",
+      "id": "6b0046b3af47c10001c725f5",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:13.026Z",
+      "id": "6b0046b5af47c10001c725f9",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:14.097Z",
+      "id": "6b0046b68591b0000177447d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:15.137Z",
+      "id": "6b0046b78591b00001774480",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:16.185Z",
+      "id": "6b0046b8af47c10001c725fe",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:17.251Z",
+      "id": "6b0046b9af47c10001c72600",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:18.325Z",
+      "id": "6b0046ba8591b00001774484",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:19.377Z",
+      "id": "6b0046bbaf47c10001c72604",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:20.446Z",
+      "id": "6b0046bcaf47c10001c72605",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    },
+    {
+      "sentAt": "2026-11-20T13:10:21.512Z",
+      "id": "6b0046bd8591b0000177448d",
+      "error": null,
+      "openAtSend": 1000,
+      "delivered": 1000
+    }
+  ]
+}

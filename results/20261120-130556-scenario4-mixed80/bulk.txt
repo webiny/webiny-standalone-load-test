@@ -1,0 +1,40 @@
+bulk action: {"data":{"bulkActionLoadArticle":{"data":{"id":"6b0045f0bc46b7000144f4c8"},"error":null}}}
+13:07:05 published=300 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":1}}}}}
+13:07:10 published=350 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:15 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:21 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:26 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:31 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:36 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:41 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:46 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:51 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:07:56 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:01 published=400 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:06 published=553 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:11 published=827 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:16 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:21 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:26 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:31 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:36 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:41 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:46 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:51 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:08:56 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:09:01 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:09:07 published=1000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":2}}}}}
+13:09:12 published=1138 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":4}}}}}
+13:09:17 published=1405 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":4}}}}}
+13:09:22 published=1643 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":4}}}}}
+13:09:27 published=1918 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":4}}}}}
+13:09:32 published=2000 task={"data":{"backgroundTasks":{"getTask":{"data":{"taskStatus":"running","iterations":5}}}}}
+{"data":{"listLoadArticles":{"meta":{"totalCount":2000}}}}root/6b0045f1bc46b7000144f4d0|{"count":1,"savedOn":"2026-11-20T13:06:57.320Z"}
+root/6b0045f1bc46b7000144f4cf|{"count":1,"savedOn":"2026-11-20T13:06:57.255Z"}
+root/6b0045f0bc46b7000144f4cd|{"count":1,"savedOn":"2026-11-20T13:06:57.117Z"}
+root/6b0045f0bc46b7000144f4c8|{"count":1,"savedOn":"2026-11-20T13:06:57.558Z"}
+root/6b0045f1bc46b7000144f4d4|{"count":1,"savedOn":"2026-11-20T13:06:57.529Z"}
+root/6b0045f1bc46b7000144f4d3|{"count":1,"savedOn":"2026-11-20T13:06:57.477Z"}
+root/6b0045f1bc46b7000144f4d2|{"count":1,"savedOn":"2026-11-20T13:06:57.432Z"}
+root/6b0045f0bc46b7000144f4c8|"cce16dd7c6cd:1:c86ac199"
+root/6b0045f1bc46b7000144f4d1|{"count":1,"savedOn":"2026-11-20T13:06:57.378Z"}

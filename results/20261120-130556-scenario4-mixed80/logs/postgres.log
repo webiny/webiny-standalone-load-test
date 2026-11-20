@@ -1,0 +1,22 @@
+postgres-1  | 2026-11-20 13:07:29.772 UTC [16699] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 13:07:29.772 UTC [16699] DETAIL:  Key ("scopedKey")=(background-tasks/claims:root/6b0045f0bc46b7000144f4c8) already exists.
+postgres-1  | 2026-11-20 13:07:29.772 UTC [16699] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 13:08:03.295 UTC [16753] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 13:08:03.295 UTC [16753] DETAIL:  Key ("scopedKey")=(background-tasks/claims:root/6b0045f0bc46b7000144f4c8) already exists.
+postgres-1  | 2026-11-20 13:08:03.295 UTC [16753] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 13:08:29.669 UTC [17036] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 13:08:29.669 UTC [17036] DETAIL:  Key ("scopedKey")=(background-tasks/claims:root/6b0045f0bc46b7000144f4c8) already exists.
+postgres-1  | 2026-11-20 13:08:29.669 UTC [17036] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 13:09:03.022 UTC [17050] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 13:09:03.022 UTC [17050] DETAIL:  Key ("scopedKey")=(background-tasks/claims:root/6b0045f0bc46b7000144f4c8) already exists.
+postgres-1  | 2026-11-20 13:09:03.022 UTC [17050] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 13:09:29.674 UTC [16699] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 13:09:29.674 UTC [16699] DETAIL:  Key ("scopedKey")=(background-tasks/claims:root/6b0045f0bc46b7000144f4c8) already exists.
+postgres-1  | 2026-11-20 13:09:29.674 UTC [16699] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 13:10:03.025 UTC [17385] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 13:10:03.025 UTC [17385] DETAIL:  Key ("scopedKey")=(background-tasks/claims:root/6b0045f0bc46b7000144f4c8) already exists.
+postgres-1  | 2026-11-20 13:10:03.025 UTC [17385] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 13:10:27.728 UTC [62] LOG:  checkpoint starting: time
+postgres-1  | 2026-11-20 13:10:29.712 UTC [17036] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 13:10:29.712 UTC [17036] DETAIL:  Key ("scopedKey")=(background-tasks/claims:root/6b0045f0bc46b7000144f4c8) already exists.
+postgres-1  | 2026-11-20 13:10:29.712 UTC [17036] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)

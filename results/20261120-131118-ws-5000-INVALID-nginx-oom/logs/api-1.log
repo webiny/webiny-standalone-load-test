@@ -1,0 +1,59 @@
+api-1-1  | LTMON {"t":"2026-11-20T13:11:20.966Z","proc":"api-1","rssMb":190,"heapUsedMb":49,"heapTotalMb":79,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":5.1,"eldMaxMs":15.6,"handles":106}
+api-1-1  | LTMON {"t":"2026-11-20T13:11:25.966Z","proc":"api-1","rssMb":300,"heapUsedMb":62,"heapTotalMb":87,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":8.7,"eldMaxMs":56.2,"handles":343}
+api-1-1  | LTMON {"t":"2026-11-20T13:11:30.967Z","proc":"api-1","rssMb":301,"heapUsedMb":62,"heapTotalMb":88,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":2.6,"eldMaxMs":25.4,"handles":569}
+api-1-1  | LTMON {"t":"2026-11-20T13:11:35.966Z","proc":"api-1","rssMb":306,"heapUsedMb":53,"heapTotalMb":95,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":5.2,"eldMaxMs":15.7,"handles":819}
+api-1-1  | LTMON {"t":"2026-11-20T13:11:40.966Z","proc":"api-1","rssMb":305,"heapUsedMb":59,"heapTotalMb":92,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":5.7,"eldMaxMs":81.8,"handles":1069}
+api-1-1  | LTMON {"t":"2026-11-20T13:11:45.967Z","proc":"api-1","rssMb":305,"heapUsedMb":59,"heapTotalMb":90,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":5.8,"eldMaxMs":18,"handles":1319}
+api-1-1  | LTMON {"t":"2026-11-20T13:11:50.966Z","proc":"api-1","rssMb":305,"heapUsedMb":61,"heapTotalMb":92,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":5.3,"eldMaxMs":24.6,"handles":1567}
+api-1-1  | LTMON {"t":"2026-11-20T13:11:55.967Z","proc":"api-1","rssMb":305,"heapUsedMb":48,"heapTotalMb":95,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":5.3,"eldMaxMs":6.2,"handles":1816}
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | WebSocket upgrade socket error: read ECONNRESET
+api-1-1  | LTMON {"t":"2026-11-20T13:12:00.967Z","proc":"api-1","rssMb":306,"heapUsedMb":45,"heapTotalMb":91,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":4.2,"eldMaxMs":37.4,"handles":166}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:05.967Z","proc":"api-1","rssMb":306,"heapUsedMb":57,"heapTotalMb":88,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":4.9,"eldMaxMs":24.3,"handles":417}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:10.967Z","proc":"api-1","rssMb":306,"heapUsedMb":43,"heapTotalMb":90,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":4,"eldMaxMs":21.7,"handles":619}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:15.968Z","proc":"api-1","rssMb":306,"heapUsedMb":43,"heapTotalMb":90,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":1.7,"handles":619}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:20.967Z","proc":"api-1","rssMb":306,"heapUsedMb":43,"heapTotalMb":90,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":0.2,"handles":619}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:25.968Z","proc":"api-1","rssMb":306,"heapUsedMb":43,"heapTotalMb":90,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":619}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:30.967Z","proc":"api-1","rssMb":306,"heapUsedMb":43,"heapTotalMb":90,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":619}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:35.968Z","proc":"api-1","rssMb":306,"heapUsedMb":44,"heapTotalMb":90,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":619}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:40.968Z","proc":"api-1","rssMb":306,"heapUsedMb":45,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":8.8,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:45.968Z","proc":"api-1","rssMb":306,"heapUsedMb":45,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:50.967Z","proc":"api-1","rssMb":306,"heapUsedMb":45,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:12:55.968Z","proc":"api-1","rssMb":306,"heapUsedMb":45,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:00.968Z","proc":"api-1","rssMb":306,"heapUsedMb":45,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:05.967Z","proc":"api-1","rssMb":306,"heapUsedMb":45,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:10.968Z","proc":"api-1","rssMb":306,"heapUsedMb":52,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":10.1,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:15.968Z","proc":"api-1","rssMb":306,"heapUsedMb":52,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":0.4,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:20.968Z","proc":"api-1","rssMb":306,"heapUsedMb":52,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:25.968Z","proc":"api-1","rssMb":306,"heapUsedMb":53,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:30.968Z","proc":"api-1","rssMb":306,"heapUsedMb":53,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:35.968Z","proc":"api-1","rssMb":306,"heapUsedMb":53,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:40.967Z","proc":"api-1","rssMb":306,"heapUsedMb":55,"heapTotalMb":90,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":17.9,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:45.967Z","proc":"api-1","rssMb":306,"heapUsedMb":54,"heapTotalMb":91,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":28.5,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:50.968Z","proc":"api-1","rssMb":307,"heapUsedMb":52,"heapTotalMb":91,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":18.3,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:13:55.968Z","proc":"api-1","rssMb":307,"heapUsedMb":58,"heapTotalMb":91,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.4,"eldMaxMs":18.7,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:00.967Z","proc":"api-1","rssMb":254,"heapUsedMb":44,"heapTotalMb":50,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":30.7,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:05.968Z","proc":"api-1","rssMb":257,"heapUsedMb":46,"heapTotalMb":54,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.3,"eldMaxMs":30.4,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:10.968Z","proc":"api-1","rssMb":260,"heapUsedMb":47,"heapTotalMb":55,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.4,"eldMaxMs":23.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:15.968Z","proc":"api-1","rssMb":260,"heapUsedMb":41,"heapTotalMb":63,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.3,"eldMaxMs":33,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:20.967Z","proc":"api-1","rssMb":264,"heapUsedMb":44,"heapTotalMb":63,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.3,"eldMaxMs":24.6,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:25.968Z","proc":"api-1","rssMb":267,"heapUsedMb":43,"heapTotalMb":64,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":19.7,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:30.967Z","proc":"api-1","rssMb":269,"heapUsedMb":47,"heapTotalMb":64,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":21.5,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:35.968Z","proc":"api-1","rssMb":267,"heapUsedMb":41,"heapTotalMb":62,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.2,"eldMaxMs":15.5,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:40.968Z","proc":"api-1","rssMb":267,"heapUsedMb":40,"heapTotalMb":77,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.8,"eldMaxMs":21.9,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:45.968Z","proc":"api-1","rssMb":267,"heapUsedMb":40,"heapTotalMb":77,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.3,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:50.967Z","proc":"api-1","rssMb":267,"heapUsedMb":40,"heapTotalMb":77,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:14:55.968Z","proc":"api-1","rssMb":267,"heapUsedMb":40,"heapTotalMb":77,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:15:00.968Z","proc":"api-1","rssMb":267,"heapUsedMb":40,"heapTotalMb":77,"externalMb":14,"eldP50Ms":0.1,"eldP99Ms":0.1,"eldMaxMs":0.2,"handles":613}
+api-1-1  | LTMON {"t":"2026-11-20T13:15:05.968Z","proc":"api-1","rssMb":288,"heapUsedMb":41,"heapTotalMb":84,"externalMb":15,"eldP50Ms":0.1,"eldP99Ms":20,"eldMaxMs":24.1,"handles":13}

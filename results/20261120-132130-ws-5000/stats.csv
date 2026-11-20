@@ -1,0 +1,224 @@
+time,container,cpu,mem
+13:21:30,lt-nginx-1,0.99%,15.83MiB / 512MiB
+13:21:30,lt-api-1-1,33.96%,160.1MiB / 1GiB
+13:21:30,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:21:30,lt-api-2-1,34.94%,149.4MiB / 1GiB
+13:21:30,lt-postgres-1,10.63%,364.2MiB / 2GiB
+13:21:30,lt-valkey-1,0.12%,3.996MiB / 256MiB
+13:21:30,host,0.67,8
+13:21:37,lt-nginx-1,0.92%,38.12MiB / 512MiB
+13:21:37,lt-api-1-1,29.08%,274.2MiB / 1GiB
+13:21:37,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:21:37,lt-api-2-1,28.62%,253.5MiB / 1GiB
+13:21:37,lt-postgres-1,7.06%,364.5MiB / 2GiB
+13:21:37,lt-valkey-1,0.10%,3.996MiB / 256MiB
+13:21:37,host,0.57,8
+13:21:45,lt-nginx-1,0.94%,63.02MiB / 512MiB
+13:21:45,lt-api-1-1,25.10%,276.4MiB / 1GiB
+13:21:45,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:21:45,lt-api-2-1,28.73%,260.8MiB / 1GiB
+13:21:45,lt-postgres-1,10.76%,364.5MiB / 2GiB
+13:21:45,lt-valkey-1,0.09%,3.996MiB / 256MiB
+13:21:45,host,0.52,8
+13:21:53,lt-nginx-1,1.00%,85.88MiB / 512MiB
+13:21:53,lt-api-1-1,26.27%,290.8MiB / 1GiB
+13:21:53,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:21:53,lt-api-2-1,25.84%,261.9MiB / 1GiB
+13:21:53,lt-postgres-1,10.08%,364.5MiB / 2GiB
+13:21:53,lt-valkey-1,0.09%,3.996MiB / 256MiB
+13:21:53,host,0.99,8
+13:22:00,lt-nginx-1,0.82%,107.9MiB / 512MiB
+13:22:00,lt-api-1-1,22.41%,292MiB / 1GiB
+13:22:00,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:00,lt-api-2-1,24.76%,269.9MiB / 1GiB
+13:22:00,lt-postgres-1,7.88%,331.4MiB / 2GiB
+13:22:00,lt-valkey-1,0.10%,3.996MiB / 256MiB
+13:22:00,host,1.47,8
+13:22:08,lt-nginx-1,0.89%,134.1MiB / 512MiB
+13:22:08,lt-api-1-1,27.80%,293.8MiB / 1GiB
+13:22:08,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:08,lt-api-2-1,29.65%,271.2MiB / 1GiB
+13:22:08,lt-postgres-1,6.59%,331.9MiB / 2GiB
+13:22:08,lt-valkey-1,0.08%,3.996MiB / 256MiB
+13:22:08,host,1.47,8
+13:22:15,lt-nginx-1,0.82%,156.2MiB / 512MiB
+13:22:15,lt-api-1-1,26.07%,294.9MiB / 1GiB
+13:22:15,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:15,lt-api-2-1,27.20%,272.3MiB / 1GiB
+13:22:15,lt-postgres-1,10.54%,331.7MiB / 2GiB
+13:22:15,lt-valkey-1,0.11%,3.996MiB / 256MiB
+13:22:15,host,1.35,8
+13:22:23,lt-nginx-1,0.00%,168.9MiB / 512MiB
+13:22:23,lt-api-1-1,0.06%,298MiB / 1GiB
+13:22:23,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:23,lt-api-2-1,0.06%,274.5MiB / 1GiB
+13:22:23,lt-postgres-1,0.01%,357.1MiB / 2GiB
+13:22:23,lt-valkey-1,0.08%,3.996MiB / 256MiB
+13:22:23,host,1.14,8
+13:22:30,lt-nginx-1,0.00%,168.7MiB / 512MiB
+13:22:30,lt-api-1-1,0.11%,298MiB / 1GiB
+13:22:30,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:30,lt-api-2-1,0.12%,274.5MiB / 1GiB
+13:22:30,lt-postgres-1,3.89%,357.2MiB / 2GiB
+13:22:30,lt-valkey-1,0.08%,3.996MiB / 256MiB
+13:22:30,host,1.05,8
+13:22:38,lt-nginx-1,0.00%,168.4MiB / 512MiB
+13:22:38,lt-api-1-1,0.08%,297.7MiB / 1GiB
+13:22:38,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:38,lt-api-2-1,0.08%,274.1MiB / 1GiB
+13:22:38,lt-postgres-1,4.04%,356.8MiB / 2GiB
+13:22:38,lt-valkey-1,0.08%,3.996MiB / 256MiB
+13:22:38,host,0.89,8
+13:22:45,lt-nginx-1,0.00%,168.4MiB / 512MiB
+13:22:45,lt-api-1-1,0.14%,297.9MiB / 1GiB
+13:22:45,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:45,lt-api-2-1,0.13%,274.1MiB / 1GiB
+13:22:45,lt-postgres-1,4.02%,357MiB / 2GiB
+13:22:45,lt-valkey-1,0.07%,3.996MiB / 256MiB
+13:22:45,host,0.82,8
+13:22:53,lt-nginx-1,0.00%,169MiB / 512MiB
+13:22:53,lt-api-1-1,0.08%,297.8MiB / 1GiB
+13:22:53,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:22:53,lt-api-2-1,0.07%,274.5MiB / 1GiB
+13:22:53,lt-postgres-1,0.00%,320.5MiB / 2GiB
+13:22:53,lt-valkey-1,0.06%,3.996MiB / 256MiB
+13:22:53,host,0.69,8
+13:23:00,lt-nginx-1,0.00%,169MiB / 512MiB
+13:23:00,lt-api-1-1,0.13%,297.8MiB / 1GiB
+13:23:00,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:00,lt-api-2-1,0.16%,274.5MiB / 1GiB
+13:23:00,lt-postgres-1,7.67%,320.9MiB / 2GiB
+13:23:00,lt-valkey-1,0.08%,3.996MiB / 256MiB
+13:23:00,host,0.63,8
+13:23:08,lt-nginx-1,0.00%,169MiB / 512MiB
+13:23:08,lt-api-1-1,0.07%,297.8MiB / 1GiB
+13:23:08,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:08,lt-api-2-1,0.07%,274.3MiB / 1GiB
+13:23:08,lt-postgres-1,3.84%,326.3MiB / 2GiB
+13:23:08,lt-valkey-1,0.07%,3.996MiB / 256MiB
+13:23:08,host,0.54,8
+13:23:15,lt-nginx-1,2.81%,173.2MiB / 512MiB
+13:23:15,lt-api-1-1,0.14%,297.7MiB / 1GiB
+13:23:15,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:15,lt-api-2-1,3.80%,278.7MiB / 1GiB
+13:23:15,lt-postgres-1,4.19%,321.1MiB / 2GiB
+13:23:15,lt-valkey-1,0.09%,3.996MiB / 256MiB
+13:23:15,host,0.49,8
+13:23:23,lt-nginx-1,0.00%,169.2MiB / 512MiB
+13:23:23,lt-api-1-1,0.07%,298.3MiB / 1GiB
+13:23:23,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:23,lt-api-2-1,0.07%,274.6MiB / 1GiB
+13:23:23,lt-postgres-1,3.88%,335.3MiB / 2GiB
+13:23:23,lt-valkey-1,0.06%,3.996MiB / 256MiB
+13:23:23,host,0.42,8
+13:23:31,lt-nginx-1,0.00%,169.2MiB / 512MiB
+13:23:31,lt-api-1-1,0.12%,298.3MiB / 1GiB
+13:23:31,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:31,lt-api-2-1,0.12%,274.5MiB / 1GiB
+13:23:31,lt-postgres-1,3.79%,335.3MiB / 2GiB
+13:23:31,lt-valkey-1,0.06%,3.996MiB / 256MiB
+13:23:31,host,0.46,8
+13:23:38,lt-nginx-1,0.00%,168.7MiB / 512MiB
+13:23:38,lt-api-1-1,0.07%,298.2MiB / 1GiB
+13:23:38,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:38,lt-api-2-1,0.06%,274.7MiB / 1GiB
+13:23:38,lt-postgres-1,0.34%,335.2MiB / 2GiB
+13:23:38,lt-valkey-1,0.06%,3.996MiB / 256MiB
+13:23:38,host,0.39,8
+13:23:46,lt-nginx-1,11.03%,169.2MiB / 512MiB
+13:23:46,lt-api-1-1,6.05%,298.6MiB / 1GiB
+13:23:46,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:46,lt-api-2-1,6.98%,275MiB / 1GiB
+13:23:46,lt-postgres-1,3.80%,334.8MiB / 2GiB
+13:23:46,lt-valkey-1,0.08%,3.996MiB / 256MiB
+13:23:46,host,0.36,8
+13:23:53,lt-nginx-1,0.00%,169.5MiB / 512MiB
+13:23:53,lt-api-1-1,0.13%,299.5MiB / 1GiB
+13:23:53,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:23:53,lt-api-2-1,0.07%,275MiB / 1GiB
+13:23:53,lt-postgres-1,3.70%,337.5MiB / 2GiB
+13:23:53,lt-valkey-1,0.11%,4.242MiB / 256MiB
+13:23:53,host,0.30,8
+13:24:01,lt-nginx-1,7.28%,169.7MiB / 512MiB
+13:24:01,lt-api-1-1,16.01%,299.5MiB / 1GiB
+13:24:01,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:01,lt-api-2-1,0.09%,275.4MiB / 1GiB
+13:24:01,lt-postgres-1,1.54%,338.9MiB / 2GiB
+13:24:01,lt-valkey-1,0.09%,4.562MiB / 256MiB
+13:24:01,host,0.28,8
+13:24:08,lt-nginx-1,0.00%,169MiB / 512MiB
+13:24:08,lt-api-1-1,0.07%,299.6MiB / 1GiB
+13:24:08,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:08,lt-api-2-1,0.07%,275.3MiB / 1GiB
+13:24:08,lt-postgres-1,0.00%,339MiB / 2GiB
+13:24:08,lt-valkey-1,0.11%,4.402MiB / 256MiB
+13:24:08,host,0.24,8
+13:24:16,lt-nginx-1,16.57%,169.5MiB / 512MiB
+13:24:16,lt-api-1-1,15.82%,300.1MiB / 1GiB
+13:24:16,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:16,lt-api-2-1,20.49%,275.5MiB / 1GiB
+13:24:16,lt-postgres-1,8.00%,341.2MiB / 2GiB
+13:24:16,lt-valkey-1,0.08%,4.312MiB / 256MiB
+13:24:16,host,0.46,8
+13:24:23,lt-nginx-1,0.00%,169.2MiB / 512MiB
+13:24:23,lt-api-1-1,0.08%,299.6MiB / 1GiB
+13:24:23,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:23,lt-api-2-1,0.07%,275.7MiB / 1GiB
+13:24:23,lt-postgres-1,0.00%,343.1MiB / 2GiB
+13:24:23,lt-valkey-1,0.13%,4.566MiB / 256MiB
+13:24:23,host,0.55,8
+13:24:31,lt-nginx-1,8.36%,169.4MiB / 512MiB
+13:24:31,lt-api-1-1,13.38%,300MiB / 1GiB
+13:24:31,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:31,lt-api-2-1,7.20%,275.7MiB / 1GiB
+13:24:31,lt-postgres-1,1.55%,343.1MiB / 2GiB
+13:24:31,lt-valkey-1,0.09%,4.465MiB / 256MiB
+13:24:31,host,0.50,8
+13:24:38,lt-nginx-1,0.00%,169.6MiB / 512MiB
+13:24:38,lt-api-1-1,0.11%,299.9MiB / 1GiB
+13:24:38,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:38,lt-api-2-1,0.13%,275.9MiB / 1GiB
+13:24:38,lt-postgres-1,3.72%,342.6MiB / 2GiB
+13:24:38,lt-valkey-1,0.12%,4.52MiB / 256MiB
+13:24:38,host,0.43,8
+13:24:46,lt-nginx-1,17.21%,169.3MiB / 512MiB
+13:24:46,lt-api-1-1,12.41%,299.8MiB / 1GiB
+13:24:46,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:46,lt-api-2-1,25.27%,275.5MiB / 1GiB
+13:24:46,lt-postgres-1,1.91%,343.2MiB / 2GiB
+13:24:46,lt-valkey-1,0.08%,4.613MiB / 256MiB
+13:24:46,host,0.39,8
+13:24:53,lt-nginx-1,0.00%,169.4MiB / 512MiB
+13:24:53,lt-api-1-1,0.07%,299.9MiB / 1GiB
+13:24:53,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:24:53,lt-api-2-1,0.06%,275.7MiB / 1GiB
+13:24:53,lt-postgres-1,0.00%,341.6MiB / 2GiB
+13:24:53,lt-valkey-1,0.12%,4.66MiB / 256MiB
+13:24:53,host,0.33,8
+13:25:01,lt-nginx-1,0.00%,169.4MiB / 512MiB
+13:25:01,lt-api-1-1,0.08%,299.7MiB / 1GiB
+13:25:01,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:25:01,lt-api-2-1,0.12%,275.5MiB / 1GiB
+13:25:01,lt-postgres-1,3.78%,341.6MiB / 2GiB
+13:25:01,lt-valkey-1,0.07%,4.848MiB / 256MiB
+13:25:01,host,0.30,8
+13:25:09,lt-nginx-1,0.00%,169.4MiB / 512MiB
+13:25:09,lt-api-1-1,0.08%,299.7MiB / 1GiB
+13:25:09,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:25:09,lt-api-2-1,0.09%,275.5MiB / 1GiB
+13:25:09,lt-postgres-1,7.77%,346.6MiB / 2GiB
+13:25:09,lt-valkey-1,0.08%,4.613MiB / 256MiB
+13:25:09,host,0.90,8
+13:25:16,lt-nginx-1,44.34%,169.6MiB / 512MiB
+13:25:16,lt-api-1-1,48.43%,300.3MiB / 1GiB
+13:25:16,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:25:16,lt-api-2-1,53.69%,276.4MiB / 1GiB
+13:25:16,lt-postgres-1,8.87%,343.5MiB / 2GiB
+13:25:16,lt-valkey-1,0.20%,4.414MiB / 256MiB
+13:25:16,host,0.83,8
+13:25:24,lt-nginx-1,0.00%,9.172MiB / 512MiB
+13:25:24,lt-api-1-1,17.29%,290.7MiB / 1GiB
+13:25:24,lt-admin-1,0.00%,2.203MiB / 64MiB
+13:25:24,lt-api-2-1,17.39%,266.5MiB / 1GiB
+13:25:24,lt-postgres-1,33.88%,343MiB / 2GiB
+13:25:24,lt-valkey-1,0.12%,4.383MiB / 256MiB

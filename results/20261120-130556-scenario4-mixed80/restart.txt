@@ -1,0 +1,10 @@
+task 6b0045f0bc46b7000144f4c8 claimed by host cce16dd7c6cd -> stopping api-2
+SIGTERM at 13:06:56.977
+ Container lt-api-2-1  Stopping
+ Container lt-api-2-1  Stopped
+exited at  13:07:01.329
+ Container lt-postgres-1  Waiting
+ Container lt-postgres-1  Healthy
+ Container lt-api-2-1  Starting
+ Container lt-api-2-1  Started
+started at 13:07:02.210

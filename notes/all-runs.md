@@ -525,6 +525,52 @@ that answered 200 left a folder. Builds after alpha.10 send `record.changed` (`t
 clients match both names through `scripts/ws-messages.mjs` and connect on `/ws`, which alpha.10
 also accepts.
 
+## Published alpha: 6.6.0-alpha.12 on EC2 (2026-11-20)
+
+A `create-webiny-project` project at `6.6.0-alpha.12` (`--hosting-type standalone`, template option
+`storageOps: postgres`; no extra packages needed), built unlicensed into
+`builds/6.6.0-alpha.12-postgres`, own database `webiny_alpha12` (fresh install, 3,000 seeded
+entries). Same EC2 setup as the 2026-11-11 runs. alpha.12 has, over alpha.10: scheduled actions on
+timers instead of a worker thread each (#6222), requests in flight finish on shutdown (#6235,
+#6290), and websocket token and tenant checks (#6236, #6280, #6289).
+
+**Mixed ramp, alpha.10 and alpha.12 in turn (`scripts/ab.sh`).** Last step with p95 under 1 s:
+
+| round | alpha.10 | alpha.12 |
+| --- | --- | --- |
+| 1 | 160 req/s, 196 ms | 160 req/s, 174 ms |
+| 2 | 160 req/s, 224 ms | 160 req/s, 845 ms |
+
+Level; 0 failed requests in all four runs. Runs `20261120-121739-mixed-ramp-alpha10-1` to
+`20261120-124520-mixed-ramp-alpha12-2`.
+
+**Scenario 3 at 110 req/s (`20261120-125617-scenario3-mixed110`).** The run that got both alpha.10
+processes OOM-killed. On alpha.12: no process killed or restarted, RSS at most 397 MB of 1 GB, all
+300 publishes ran exactly once (178 on one process, 122 on the other), all 200 tasks `success`,
+0 of 59,344 requests failed. Traffic around the due moment (12:59:18), p95 per 5 s:
+
+| from | 12:59:10 | 12:59:15 | 12:59:20 | 12:59:25 | 12:59:30 | 12:59:35 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| p95 ms | 62 | 672 | 1,031 | 1,649 | 1,110 | 60 |
+
+So 300 actions due together now cost about 15 s of slower responses (max 1.9 s) instead of an
+outage. Finding 06 is fixed in alpha.12 as far as this load goes.
+
+**Scenario 4 at 80 req/s (`20261120-130556-scenario4-mixed80`).** SIGTERM to api-2 (holding the
+bulk task's claim): it exited 4.4 s later, after its requests finished. 0 of 23,861 requests
+failed. 496 sockets closed with 1012 and all reconnected (p95 3.4 s); one message, sent 16 ms after
+the signal, reached the 504 sockets not on the stopping process. The bulk publish of 2,000 was
+handed over and finished at 13:09:32, 2.5 minutes after the restart.
+
+**Websockets, 5,000 sockets (`20261120-132130-ws-5000`).** 5,000 opened, 0 errors; 150,000 of
+150,000 messages delivered, latency p50 144 / p95 234 / max 332 ms; `createFolder` with 5,000
+sockets ~145 ms. API processes at ~300 MB. The first two attempts (`-INVALID-nginx-oom`) stopped
+at ~1,200 sockets when nginx's worker was OOM-killed at its 128 MB limit; the local 5,000 run had
+peaked at 116 MB. `compose.ec2.yml` now gives nginx 512 MB; it peaked at 173 MB.
+
+Setup changes this needed: `ec2/push.sh` starts nginx (k6 on the loadgen goes through it, and
+`ab.sh` recreates only the API and admin), and ships the alpha.12 baseline.
+
 ## Not done
 
 - Where the 12-14 ms of API CPU per read goes. Reads and mixed traffic break when the Node main

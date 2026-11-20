@@ -1,0 +1,18 @@
+{
+  "definition": "testingRun",
+  "count": 200,
+  "triggered": 200,
+  "triggerErrors": {},
+  "byStatus": {
+    "success": 200
+  },
+  "byIterations": {
+    "1": 200
+  },
+  "triggerToFinishMs": {
+    "p50": 1194,
+    "p95": 15876,
+    "max": 16273
+  },
+  "notFinal": []
+}

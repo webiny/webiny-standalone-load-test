@@ -73,4 +73,6 @@ for db in $dbs; do
     docker compose exec -T postgres psql -U postgres -qc \"drop database if exists \$db\" -c \"create database \$db template \${db}_baseline\"
 done
 docker compose exec -T postgres psql -U postgres -Atc \"select datname from pg_database where not datistemplate order by 1\"
+# nginx too: k6 on the loadgen reaches the API through it, and ab.sh recreates only the API and admin.
+docker compose up -d api-1 api-2 admin nginx
 ssh -o StrictHostKeyChecking=accept-new ec2-user@$LOADGEN_IP 'docker ps > /dev/null && echo ssh to loadgen ok'"

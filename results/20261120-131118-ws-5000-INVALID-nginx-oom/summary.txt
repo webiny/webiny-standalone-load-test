@@ -1,0 +1,62 @@
+opened 1200/5000 in 51.2 s, 100 failed
+holding 70000 ms
+{
+  "connections": 5000,
+  "opened": 1200,
+  "openErrors": 100,
+  "openSeconds": 51.18334936523438,
+  "openMs": {
+    "p50": 164,
+    "p95": 304,
+    "max": 470
+  },
+  "messages": 30,
+  "createFailures": 0,
+  "expectedDeliveries": 36000,
+  "deliveries": 36000,
+  "lost": 0,
+  "latencyMs": {
+    "p50": 57,
+    "p95": 85,
+    "p99": 114,
+    "max": 124
+  },
+  "stillOpenAtEnd": 1200,
+  "closes": {
+    "1006": 3800
+  },
+  "otherMessages": 0,
+  "unmatchedFolderMessages": 0,
+  "reconnects": 0
+}
+per message: delivered / p50 / p95 / max ms
+  6b0047848372ca00011ee5f3 1200 98 122 124 create=200/107ms 
+  6b004786a923d0000137de05 1200 90 115 117 create=200/93ms 
+  6b0047888372ca00011ee5f4 1200 62 84 87 create=200/64ms 
+  6b00478ba923d0000137de06 1200 57 79 80 create=200/60ms 
+  6b00478d8372ca00011ee5f5 1200 60 80 83 create=200/63ms 
+  6b00478fa923d0000137de07 1200 54 75 77 create=200/56ms 
+  6b0047918372ca00011ee5f6 1200 58 77 80 create=200/59ms 
+  6b004793a923d0000137de08 1200 53 74 76 create=200/55ms 
+  6b0047958372ca00011ee5f7 1200 58 84 89 create=200/60ms 
+  6b004797a923d0000137de09 1200 73 97 98 create=200/75ms 
+  6b0047998372ca00011ee5f8 1200 56 81 83 create=200/57ms 
+  6b00479ba923d0000137de0a 1200 65 86 88 create=200/67ms 
+  6b00479d8372ca00011ee5f9 1200 57 81 84 create=200/59ms 
+  6b00479fa923d0000137de0b 1200 59 75 76 create=200/60ms 
+  6b0047a18372ca00011ee5fa 1200 57 81 84 create=200/59ms 
+  6b0047a3a923d0000137de0c 1200 63 84 86 create=200/65ms 
+  6b0047a58372ca00011ee5fb 1200 56 80 82 create=200/57ms 
+  6b0047a7a923d0000137de0d 1200 65 85 87 create=200/68ms 
+  6b0047a98372ca00011ee5fc 1200 52 73 75 create=200/53ms 
+  6b0047aba923d0000137de0e 1200 63 80 82 create=200/68ms 
+  6b0047ae8372ca00011ee5fd 1200 56 76 78 create=200/58ms 
+  6b0047b0a923d0000137de0f 1200 54 72 74 create=200/57ms 
+  6b0047b28372ca00011ee5fe 1200 56 75 77 create=200/58ms 
+  6b0047b4a923d0000137de10 1200 57 75 77 create=200/58ms 
+  6b0047b68372ca00011ee5ff 1200 53 72 74 create=200/54ms 
+  6b0047b8a923d0000137de11 1200 53 70 72 create=200/56ms 
+  6b0047ba8372ca00011ee600 1200 51 70 72 create=200/52ms 
+  6b0047bca923d0000137de12 1200 57 75 77 create=200/59ms 
+  6b0047be8372ca00011ee601 1200 44 59 61 create=200/46ms 
+  6b0047c0a923d0000137de13 1200 53 71 72 create=200/58ms 

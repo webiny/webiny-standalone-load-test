@@ -1,0 +1,17 @@
+created 300/300 drafts
+scheduled 300/300 in 14.3 s, due 2026-11-20T12:59:18.008Z
+waiting until 2026-11-20T13:02:18.008Z
+{
+  "run": "mwozhjg8",
+  "count": 300,
+  "created": 300,
+  "scheduled": 300,
+  "scheduleErrors": {},
+  "dueAt": "2026-11-20T12:59:18.008Z",
+  "spreadSec": 0,
+  "checkedAt": "2026-11-20T13:02:20.447Z",
+  "entryStatus": {
+    "published": 300
+  },
+  "actionsStillPending": 0
+}

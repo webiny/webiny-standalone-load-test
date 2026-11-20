@@ -1,0 +1,49 @@
+postgres-1  | 2026-11-20 12:59:27.184 UTC [14348] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.184 UTC [14348] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-ef559c6c8307712bf3b4e728/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.184 UTC [14348] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:27.243 UTC [13447] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.243 UTC [13447] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-9302bfb56f28ab159bd76827/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.243 UTC [13447] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:27.307 UTC [13447] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.307 UTC [13447] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-4b782c365761c0237dfadd58/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.307 UTC [13447] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:27.309 UTC [14354] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.309 UTC [14354] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-1aa9680803f75bc234c4e541/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.309 UTC [14354] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:27.337 UTC [13740] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.337 UTC [13740] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-11dfdd77ac9903d2df6680ae/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.337 UTC [13740] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:27.338 UTC [14357] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.338 UTC [14357] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-e56f46c6377a007c0eb2c78d/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.338 UTC [14357] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:27.428 UTC [14356] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.428 UTC [14356] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-cbf9882e3e52beb1c4676320/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.428 UTC [14356] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:27.433 UTC [14347] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:27.433 UTC [14347] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-4f85a156637eae70978f6adf/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:27.433 UTC [14347] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.088 UTC [14357] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.088 UTC [14357] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-7230a6d36e5b878fd450d2c8/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.088 UTC [14357] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.194 UTC [13359] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.194 UTC [13359] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-b0d6c4260949f9590077fa79/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.194 UTC [13359] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.241 UTC [14357] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.241 UTC [14357] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-ddd787ce4340bb9efb4be1cf/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.241 UTC [14357] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.383 UTC [13740] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.383 UTC [13740] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-adf65818c29b82545918d7b4/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.383 UTC [13740] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.400 UTC [13734] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.400 UTC [13734] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-f4a3f165501409ea34a24fe4/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.400 UTC [13734] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.413 UTC [13447] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.413 UTC [13447] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-5e72c6e435fd974ad05f3775/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.413 UTC [13447] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.423 UTC [14346] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.423 UTC [14346] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-7f873d1562ec438f1393b386/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.423 UTC [14346] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 12:59:31.452 UTC [13734] ERROR:  duplicate key value violates unique constraint "webiny_core_key_value_pkey"
+postgres-1  | 2026-11-20 12:59:31.452 UTC [13734] DETAIL:  Key ("scopedKey")=(scheduler/claims:root/wby-schedule-cbf939c46131af0364197988/2026-11-20T12:59:18.008Z) already exists.
+postgres-1  | 2026-11-20 12:59:31.452 UTC [13734] STATEMENT:  insert into "webiny_core_key_value" ("expiresAt", "key", "scope", "scopedKey", "value") values ($1, $2, $3, $4, $5)
+postgres-1  | 2026-11-20 13:01:03.512 UTC [62] LOG:  checkpoint starting: time
