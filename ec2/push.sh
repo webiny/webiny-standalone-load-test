@@ -28,9 +28,13 @@ mkdir -p ec2/.ssh
 
 # Named, not excluded: bsdtar applies --exclude to every path component, and the builds carry
 # node_modules of their own.
+# Every build's database: <db> is restored from <db>_baseline, so each run starts from the same data.
+dbs="webiny webiny_alpha webiny_alpha12"
+
 COPYFILE_DISABLE=1 tar --no-xattrs -czf "$tmp/lt.tgz" compose*.yml k6 monitor nginx scripts builds/*-postgres*
 
-for db in webiny_baseline webiny_alpha_baseline; do
+for db in $dbs; do
+    db=${db}_baseline
     docker compose exec -T postgres pg_dump -U postgres -Fc "$db" > "$tmp/$db.dump"
 done
 
@@ -38,7 +42,8 @@ aws s3 cp --quiet "$tmp/lt.tgz" "s3://$BUCKET/lt.tgz"
 aws s3 cp --quiet "$tmp/env" "s3://$BUCKET/env"
 aws s3 cp --quiet ec2/.ssh/id_ed25519 "s3://$BUCKET/id_ed25519"
 aws s3 cp --quiet ec2/.ssh/id_ed25519.pub "s3://$BUCKET/id_ed25519.pub"
-for db in webiny_baseline webiny_alpha_baseline; do
+for db in $dbs; do
+    db=${db}_baseline
     aws s3 cp --quiet "$tmp/$db.dump" "s3://$BUCKET/$db.dump"
 done
 
@@ -59,12 +64,12 @@ aws s3 cp --quiet s3://$BUCKET/id_ed25519 /root/.ssh/id_ed25519 && chmod 600 /ro
 # The databases are dropped and restored; nothing may hold a connection to them.
 docker compose stop api-1 api-2 2> /dev/null || true
 docker compose up -d --wait postgres valkey
-for db in webiny_baseline webiny_alpha_baseline; do
+for db in $(printf "%s_baseline " $dbs); do
     aws s3 cp --quiet s3://$BUCKET/\$db.dump /tmp/\$db.dump
     docker compose exec -T postgres psql -U postgres -qc \"drop database if exists \$db\" -c \"create database \$db\"
     docker compose exec -T postgres pg_restore -U postgres -d \$db < /tmp/\$db.dump
 done
-for db in webiny webiny_alpha; do
+for db in $dbs; do
     docker compose exec -T postgres psql -U postgres -qc \"drop database if exists \$db\" -c \"create database \$db template \${db}_baseline\"
 done
 docker compose exec -T postgres psql -U postgres -Atc \"select datname from pg_database where not datistemplate order by 1\"

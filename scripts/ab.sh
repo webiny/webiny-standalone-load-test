@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Runs the same ramp for the source build and the published alpha in turn, ROUNDS times, each on
-# its own database restored from its baseline, so the two builds see the same host conditions.
-# Run names end in -<label>-<round>.
+# Runs the same ramp for two builds in turn, ROUNDS times, each on its own database restored from
+# its baseline, so the two builds see the same host conditions. Run names end in -<label>-<round>.
+# The builds are the two published alphas; the source build `6f462b597f` was compared with alpha.10
+# the same way (label `source`, database `webiny`).
 #   scripts/ab.sh <name> <k6 script> [k6 args...]
 #   ROUNDS=3 scripts/ab.sh read-ramp ramp.js -e SCENARIO=read -e START=20 -e STEP=20
 set -euo pipefail
@@ -11,8 +12,8 @@ shift
 rounds=${ROUNDS:-3}
 # label, build folder, database
 builds=(
-    "source 6f462b597f-postgres-unlicensed webiny"
-    "alpha 6.6.0-alpha.10-postgres webiny_alpha"
+    "alpha10 6.6.0-alpha.10-postgres webiny_alpha"
+    "alpha12 6.6.0-alpha.12-postgres webiny_alpha12"
 )
 cp .env .env.ab-backup
 trap 'mv .env.ab-backup .env' EXIT
