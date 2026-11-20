@@ -2,7 +2,7 @@
 //
 // Opens CONNECTIONS sockets (as one admin user, like ws-fanout.mjs) and reopens any socket the
 // server closes, after RECONNECT_MS plus up to as much again of jitter, as the admin app does. For
-// DURATION_SEC it creates an ACO folder every INTERVAL_MS, which sends `aco.folder.created` to
+// DURATION_SEC it creates an ACO folder every INTERVAL_MS, which sends a folder-created message to
 // every socket of the user. Restart a process meanwhile (scripts/scenario4.sh).
 //
 // Reports: close codes, how long reconnects took, and per message how many sockets got it compared
@@ -12,6 +12,7 @@
 // (180), INTERVAL_MS (1000), RECONNECT_MS (500), OUT.
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { WS_PATH, createdFolderId } from "./ws-messages.mjs";
 
 const API = process.env.API_URL || "http://nginx:3002";
 const CONNECTIONS = Number(process.env.CONNECTIONS || 1000);
@@ -37,7 +38,7 @@ const TOKEN = login.data?.selfHostedAuthLogin?.data?.token;
 if (!TOKEN) {
     throw new Error(`login failed: ${JSON.stringify(login)}`);
 }
-const wsUrl = `${API.replace(/^http/, "ws")}/?token=${encodeURIComponent(TOKEN)}&tenant=root`;
+const wsUrl = `${API.replace(/^http/, "ws")}${WS_PATH}?token=${encodeURIComponent(TOKEN)}&tenant=root`;
 
 let stopping = false;
 const slots = []; // one per logical client: { ws, open }
@@ -60,8 +61,9 @@ const connect = (slot, closedAt) => {
     ws.addEventListener("message", event => {
         try {
             const message = JSON.parse(event.data);
-            if (message?.action === "aco.folder.created") {
-                arrivals.set(message.data.id, (arrivals.get(message.data.id) || 0) + 1);
+            const id = createdFolderId(message);
+            if (id) {
+                arrivals.set(id, (arrivals.get(id) || 0) + 1);
             }
         } catch {
             // ignore

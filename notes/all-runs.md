@@ -521,8 +521,9 @@ last. Same database (`webiny_alpha`) for all three runs.
 On next the message reached api-2 3 ms before the HTTP response and 121 ms before api-1 exited, so
 the bus closed after it. A mutation that is cut off is not committed: of the three, only the one
 that answered 200 left a folder. Builds after alpha.10 send `record.changed` (`type: aco.folder`,
-`change: created`) instead of `aco.folder.created`; `ws-restart.mjs` and `ws-fanout.mjs` still
-match the old name, and connect on `/` where later builds take sockets on `/ws` only.
+`change: created`) instead of `aco.folder.created`, and take sockets on `/ws` only. The websocket
+clients match both names through `scripts/ws-messages.mjs` and connect on `/ws`, which alpha.10
+also accepts.
 
 ## Not done
 

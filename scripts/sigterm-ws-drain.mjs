@@ -5,13 +5,14 @@
 // Logs in through MUTATE_URL, opens SOCKETS sockets on WS_URL (the other process), checks that a
 // folder created through MUTATE_URL reaches all of them (control), then writes READY and waits for
 // GO. On GO it creates one more folder through MUTATE_URL and reports its HTTP result and, per
-// socket, when its `aco.folder.created` arrived. Times are ms since the epoch, so the shell can line
+// socket, when its folder-created message arrived. Times are ms since the epoch, so the shell can line
 // them up with the signal.
 //
 // Env: MUTATE_URL (http://api-1:3000), WS_URL (ws://api-2:3000/ws), SOCKETS (5), ADMIN_EMAIL,
 // ADMIN_PASSWORD, READY, GO, OUT, WAIT_MS (15000: how long to wait for messages after the response).
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { createdFolderId } from "./ws-messages.mjs";
 
 const MUTATE_URL = process.env.MUTATE_URL || "http://api-1:3000";
 const WS_URL = process.env.WS_URL || "ws://api-2:3000/ws";
@@ -52,16 +53,10 @@ const sockets = await Promise.all(
                 } catch {
                     return;
                 }
-                // 6.6.0-alpha.10 sends `aco.folder.created`; later builds send `record.changed`.
-                const created =
-                    message?.action === "aco.folder.created" ||
-                    (message?.action === "record.changed" &&
-                        message.data?.type === "aco.folder" &&
-                        message.data?.change === "created");
-                if (!created) {
+                const id = createdFolderId(message);
+                if (!id) {
                     return;
                 }
-                const id = message.data.id;
                 const list = arrivals.get(id) ?? [];
                 list[index] = Date.now();
                 arrivals.set(id, list);

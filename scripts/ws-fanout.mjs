@@ -4,7 +4,7 @@
 // authenticated with one admin user's login token, so all of them belong to the same identity. (An
 // API key does not work here: the websocket authenticator registers such a socket as anonymous.) Then creates MESSAGES
 // ACO folders, one every INTERVAL_MS. Each create makes the process that handled it send
-// `aco.folder.created` to every connection of that identity (SendToIdentity): to its own sockets
+// a folder-created message to every connection of that identity (SendToIdentity): to its own sockets
 // directly, and to the other process's through Valkey. The API picks the folder id (an `id` in the
 // input is ignored), so arrivals are recorded by id with their time and matched to the create
 // request afterwards; latency is from sending the create request to arrival.
@@ -14,6 +14,7 @@
 // MESSAGES, INTERVAL_MS, SETTLE_MS, OUT (JSON report path).
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { WS_PATH, createdFolderId } from "./ws-messages.mjs";
 
 const API = process.env.API_URL || "http://nginx:3002";
 const CONNECTIONS = Number(process.env.CONNECTIONS || 1000);
@@ -38,7 +39,7 @@ const KEY = login.data?.selfHostedAuthLogin?.data?.token;
 if (!KEY) {
     throw new Error(`login failed: ${JSON.stringify(login)}`);
 }
-const wsUrl = `${API.replace(/^http/, "ws")}/?token=${encodeURIComponent(KEY)}&tenant=root`;
+const wsUrl = `${API.replace(/^http/, "ws")}${WS_PATH}?token=${encodeURIComponent(KEY)}&tenant=root`;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const now = () => performance.timeOrigin + performance.now();
 
@@ -79,8 +80,8 @@ const open = index =>
                 otherMessages++;
                 return;
             }
-            const id = message?.data?.id;
-            if (message?.action === "aco.folder.created" && id) {
+            const id = createdFolderId(message);
+            if (id) {
                 if (!arrivedAt.has(id)) {
                     arrivedAt.set(id, []);
                 }
