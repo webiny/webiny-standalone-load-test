@@ -1,0 +1,6 @@
+lock taken     1795174222270
+mutation sent  1795174222311
+waiting on lock: 1
+SIGTERM        1795174223527
+api-1 exited   1795174223738
+lock released  (after 3 s)

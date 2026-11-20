@@ -91,7 +91,8 @@ script name ends in `.mjs`: `scripts/ws-fanout.mjs` (websocket fan-out), `script
 (background tasks). `scripts/claims.sh` counts scheduler runs per action and per process.
 
 Whole scenarios: `scripts/scenario3.sh` (scheduler and tasks under load), `scripts/scenario4.sh`
-(SIGTERM one process under load). `scripts/reset-db.sh` restores the 3,000-entry baseline
+(SIGTERM one process under load), `scripts/sigterm-ws-drain.sh` (SIGTERM with one mutation in
+flight: does its websocket message reach the other process). `scripts/reset-db.sh` restores the 3,000-entry baseline
 (`--save` stores the current database as the baseline) and waits for each process on its own port.
 
 Diagnostics used along the way: `scripts/pg-waits.sh` (Postgres backends and waits every 0.5 s),

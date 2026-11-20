@@ -1,0 +1,34 @@
+{
+  "control": {
+    "sentAt": 1795174319367,
+    "respondedAt": 1795174319400,
+    "status": 200,
+    "connection": "keep-alive",
+    "id": "6b002faf526309000186a90c",
+    "error": null,
+    "deliveredMs": [
+      32,
+      32,
+      32,
+      32,
+      32
+    ]
+  },
+  "slow": {
+    "sentAt": 1795174320199,
+    "respondedAt": 1795174322794,
+    "status": 200,
+    "connection": "close",
+    "id": "6b002fb0526309000186a90d",
+    "error": null,
+    "delivered": "5/5",
+    "arrivals": [
+      1795174322791,
+      1795174322791,
+      1795174322791,
+      1795174322791,
+      1795174322791
+    ]
+  },
+  "socketCloses": []
+}

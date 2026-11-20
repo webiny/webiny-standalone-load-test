@@ -1,0 +1,38 @@
+2026-11-20T11:31:57.863Z 5 sockets open on ws://api-2:3000/ws
+2026-11-20T11:31:59.400Z control: status 200, delivered to 5/5
+2026-11-20T11:32:00.199Z sending the slow mutation
+2026-11-20T11:32:02.794Z slow mutation answered: status 200, id 6b002fb0526309000186a90d, error null
+{
+  "control": {
+    "sentAt": 1795174319367,
+    "respondedAt": 1795174319400,
+    "status": 200,
+    "connection": "keep-alive",
+    "id": "6b002faf526309000186a90c",
+    "error": null,
+    "deliveredMs": [
+      32,
+      32,
+      32,
+      32,
+      32
+    ]
+  },
+  "slow": {
+    "sentAt": 1795174320199,
+    "respondedAt": 1795174322794,
+    "status": 200,
+    "connection": "close",
+    "id": "6b002fb0526309000186a90d",
+    "error": null,
+    "delivered": "5/5",
+    "arrivals": [
+      1795174322791,
+      1795174322791,
+      1795174322791,
+      1795174322791,
+      1795174322791
+    ]
+  },
+  "socketCloses": []
+}

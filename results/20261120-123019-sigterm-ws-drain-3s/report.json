@@ -1,0 +1,26 @@
+{
+  "control": {
+    "sentAt": 1795174221611,
+    "respondedAt": 1795174221691,
+    "status": 200,
+    "connection": "keep-alive",
+    "id": "6b002f4da2693e0001a92ba9",
+    "error": null,
+    "deliveredMs": [
+      75,
+      76,
+      76,
+      76,
+      76
+    ]
+  },
+  "slow": {
+    "sentAt": 1795174222279,
+    "respondedAt": 1795174223593,
+    "status": null,
+    "error": "fetch failed UND_ERR_SOCKET",
+    "delivered": "0/5",
+    "arrivals": []
+  },
+  "socketCloses": []
+}

@@ -1,0 +1,30 @@
+2026-11-20T11:32:10.885Z 5 sockets open on ws://api-2:3000/ws
+2026-11-20T11:32:12.431Z control: status 200, delivered to 5/5
+2026-11-20T11:32:13.129Z sending the slow mutation
+2026-11-20T11:32:22.403Z slow mutation answered: status null, id undefined, error "fetch failed UND_ERR_SOCKET"
+{
+  "control": {
+    "sentAt": 1795174332387,
+    "respondedAt": 1795174332431,
+    "status": 200,
+    "connection": "keep-alive",
+    "id": "6b002fbc65b33500013e4f42",
+    "error": null,
+    "deliveredMs": [
+      40,
+      40,
+      40,
+      40,
+      40
+    ]
+  },
+  "slow": {
+    "sentAt": 1795174333129,
+    "respondedAt": 1795174342403,
+    "status": null,
+    "error": "fetch failed UND_ERR_SOCKET",
+    "delivered": "0/5",
+    "arrivals": []
+  },
+  "socketCloses": []
+}

@@ -505,6 +505,25 @@ runs, on a host that ran nothing else, are the ones to quote.
 `webiny` only, so `pg.csv` is empty for every alpha run before `20261111-173513`; both now use
 `WEBINY_PG_DATABASE`.
 
+## SIGTERM with a mutation in flight (2026-11-20)
+
+`scripts/sigterm-ws-drain.sh`: five sockets on api-2, a `createFolder` mutation sent straight to
+api-1 while `webiny_cms_entries` is locked, SIGTERM to api-1 one second later. Checks that the
+mutation finishes and that its websocket message reaches api-2 through Valkey, which api-1 closes
+last. Same database (`webiny_alpha`) for all three runs.
+
+| build               | lock | mutation                 | message on api-2 | api-1 exits after SIGTERM | run                                            |
+| ------------------- | ---- | ------------------------ | ---------------- | ------------------------- | ---------------------------------------------- |
+| `6.6.0-alpha.10`    | 3 s  | socket closed, no answer | 0/5              | 0.21 s                    | `results/20261120-123019-sigterm-ws-drain-3s`  |
+| `dd00883d9c` (next) | 3 s  | 200, `connection: close` | 5/5              | 1.46 s                    | `results/20261120-123156-sigterm-ws-drain-3s`  |
+| `dd00883d9c` (next) | 12 s | socket closed, no answer | 0/5              | 8.25 s (the limit)        | `results/20261120-123209-sigterm-ws-drain-12s` |
+
+On next the message reached api-2 3 ms before the HTTP response and 121 ms before api-1 exited, so
+the bus closed after it. A mutation that is cut off is not committed: of the three, only the one
+that answered 200 left a folder. Builds after alpha.10 send `record.changed` (`type: aco.folder`,
+`change: created`) instead of `aco.folder.created`; `ws-restart.mjs` and `ws-fanout.mjs` still
+match the old name, and connect on `/` where later builds take sockets on `/ws` only.
+
 ## Not done
 
 - Where the 12-14 ms of API CPU per read goes. Reads and mixed traffic break when the Node main
