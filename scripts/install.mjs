@@ -56,6 +56,9 @@ const created = await gql(
     {
         data: {
             name: "Load test",
+            // Optional in the GraphQL input, but createApiKeyInputSchema requires it, and the
+            // error ("expected string, received undefined") doesn't say which field.
+            slug: "load-test",
             description: "cms.*, backgroundTasks.*, tasks",
             permissions: [{ name: "cms.*" }, { name: "backgroundTasks.*" }, { name: "tasks" }]
         }

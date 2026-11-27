@@ -24,6 +24,8 @@ services:
         volumes:
             - ./scripts:/lt/scripts:ro
             - ./results:/results
+            # seed.mjs and cleanup.mjs read API_KEY from the file itself.
+            - ./.env:/lt/.env:ro
         env_file: .env
         environment:
             API_URL: http://${ALB_DNS:?set ALB_DNS}

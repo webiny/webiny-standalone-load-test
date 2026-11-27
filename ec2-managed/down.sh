@@ -13,7 +13,7 @@ step() { "$@" > /dev/null || failed=1; }
 
 [ -n "${LISTENER:-}" ] && step aws elbv2 delete-listener --listener-arn "$LISTENER"
 [ -n "${ALB:-}" ] && step aws elbv2 delete-load-balancer --load-balancer-arn "$ALB"
-[ -n "${DB:-}" ] && step aws rds delete-db-instance --db-instance-identifier "$DB" --skip-final-snapshot --delete-automated-backups
+[ -n "${RDS_ID:-}" ] && step aws rds delete-db-instance --db-instance-identifier "$RDS_ID" --skip-final-snapshot --delete-automated-backups
 [ -n "${CACHE:-}" ] && step aws elasticache delete-replication-group --replication-group-id "$CACHE"
 instances="${API1:-} ${API2:-} ${RUNNER:-}"
 if [ -n "${instances// /}" ]; then
@@ -33,9 +33,9 @@ if [ -n "${ROLE:-}" ]; then
 fi
 [ -n "${BUCKET:-}" ] && step aws s3 rb "s3://$BUCKET" --force
 [ -n "${FILES_BUCKET:-}" ] && step aws s3 rb "s3://$FILES_BUCKET" --force
-if [ -n "${DB:-}" ]; then
+if [ -n "${RDS_ID:-}" ]; then
     echo "waiting for RDS to go..."
-    step aws rds wait db-instance-deleted --db-instance-identifier "$DB"
+    step aws rds wait db-instance-deleted --db-instance-identifier "$RDS_ID"
 fi
 [ -n "${DB_SUBNET_GROUP:-}" ] && step aws rds delete-db-subnet-group --db-subnet-group-name "$DB_SUBNET_GROUP"
 if [ -n "${CACHE:-}" ]; then

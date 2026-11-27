@@ -117,9 +117,9 @@ metric() {
         --query 'Datapoints[].[Timestamp,Average,Maximum]' --output text |
         sort | awk -v m="$5" -v OFS=, '{ print substr($1, 12, 8), m, $2, $3 }' >> "$dir/cloudwatch.csv" || true
 }
-metric AWS/RDS CPUUtilization DBInstanceIdentifier "$DB" rds-cpu
-metric AWS/RDS DatabaseConnections DBInstanceIdentifier "$DB" rds-connections
-metric AWS/RDS FreeableMemory DBInstanceIdentifier "$DB" rds-freeable-memory
+metric AWS/RDS CPUUtilization DBInstanceIdentifier "$RDS_ID" rds-cpu
+metric AWS/RDS DatabaseConnections DBInstanceIdentifier "$RDS_ID" rds-connections
+metric AWS/RDS FreeableMemory DBInstanceIdentifier "$RDS_ID" rds-freeable-memory
 metric AWS/ElastiCache EngineCPUUtilization ReplicationGroupId "$CACHE" valkey-cpu
 metric AWS/ElastiCache CurrConnections ReplicationGroupId "$CACHE" valkey-connections
 

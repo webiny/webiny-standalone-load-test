@@ -3,7 +3,7 @@
 # machines. Run again after changing a script, or to ship another build.
 #   ec2-managed/push.sh <build folder> [more build folders...]
 #   DB=webiny_alpha13 ec2-managed/push.sh 6.6.0-alpha.13-postgres-s3 6.6.0-alpha.12-postgres
-# The first build is the one started, on database $DB (default webiny). Every build named is
+# The first build is the one started, on database $DB (required). Every build named is
 # shipped, so ab.sh can switch between them.
 #
 # DUMPS names databases to copy from the local Docker stack's Postgres (`<db>_baseline` each) into
@@ -13,10 +13,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ $# -ge 1 ] || { sed -n '2,13p' "$0"; exit 2; }
+db=${DB:?set DB, the database to start the API on, e.g. DB=webiny_alpha13}
 # shellcheck disable=SC1091
 source ec2-managed/state.env
 export AWS_REGION
-db=${DB:-webiny}
 dumps=${DUMPS:-}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -57,7 +57,7 @@ mkdir -p ec2-managed/.ssh
     echo "API1_IP=$API1_IP"
     echo "API2_IP=$API2_IP"
     echo "TG=$TG"
-    echo "DB=$DB"
+    echo "RDS_ID=$RDS_ID"
     echo "CACHE=$CACHE"
     echo "WEBINY_BUILD=$1"
     echo "WEBINY_PG_DATABASE=$db"
@@ -111,7 +111,8 @@ for d in $dumps; do
     dc run --rm -T --entrypoint pg_restore psql --no-owner --no-privileges -d \${d}_baseline /tmp/\${d}_baseline.dump
     dc run --rm -T psql -d postgres -v ON_ERROR_STOP=1 -qc \"drop database if exists \$d\" -c \"create database \$d template \${d}_baseline\"
 done
-dc run --rm -T psql -d postgres -qc \"create database $db\" 2> /dev/null || true
+dc run --rm -T psql -d postgres -Atc \"select 1 from pg_database where datname = '$db'\" | grep -q 1 ||
+    dc run --rm -T psql -d postgres -v ON_ERROR_STOP=1 -qc \"create database $db\"
 dc run --rm -T psql -d postgres -Atc \"select datname from pg_database where not datistemplate order by 1\"
 ec2-managed/api.sh up
 echo runner ready"

@@ -80,7 +80,7 @@ bucket=$(grep '^BUCKET=' "$state" | cut -d= -f2)
 files_bucket=$(grep '^FILES_BUCKET=' "$state" | cut -d= -f2)
 
 # Started early: RDS and ElastiCache take the longest, and the rest is made while they come up.
-if ! has DB; then
+if ! has RDS_ID; then
 pg_password=$(openssl rand -hex 16)
 save PG_PASSWORD "$pg_password"
 aws rds create-db-subnet-group --db-subnet-group-name "$tag" --db-subnet-group-description "$tag" \
@@ -92,7 +92,7 @@ aws rds create-db-instance --db-instance-identifier "$tag" --engine postgres --e
     --db-subnet-group-name "$tag" --vpc-security-group-ids "$sg" --availability-zone "${AWS_REGION}a" \
     --no-publicly-accessible --no-multi-az --backup-retention-period 0 \
     --enable-performance-insights --tags "Key=Project,Value=$tag" > /dev/null
-save DB "$tag"
+save RDS_ID "$tag"
 fi
 
 if ! has CACHE; then
