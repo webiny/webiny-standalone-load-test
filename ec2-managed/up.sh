@@ -12,21 +12,26 @@
 #   - ElastiCache Valkey 8 on cache.t4g.small, one node, no TLS (inside the VPC only).
 #   - an internal Application Load Balancer, round-robin to the two API machines on port 3000.
 #   - a bucket for uploaded files (WEBINY_S3_BUCKET), and one to move builds, dumps and results.
-# Takes about 15 minutes, most of it waiting for RDS.
+# Takes about 15 minutes, most of it waiting for RDS. Safe to run again after a failure: a step
+# whose id is already in state.env is skipped, so it carries on where it stopped.
 #   AWS_PROFILE=default ec2-managed/up.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 export AWS_REGION=${AWS_REGION:-eu-central-1}
 state=state.env
-[ -f "$state" ] && { echo "ec2-managed/state.env exists: the setup is up already (ec2-managed/down.sh first)"; exit 1; }
+touch "$state"
+# shellcheck disable=SC1090
+source "$state"
+has() { grep -q "^$1=" "$state"; }
 
 tag="webiny-lt-managed"
 tags() { echo "ResourceType=$1,Tags=[{Key=Name,Value=$tag-$2},{Key=Project,Value=$tag}]"; }
 save() { echo "$1=$2" >> "$state"; }
 
 account=$(aws sts get-caller-identity --query Account --output text)
-save AWS_REGION "$AWS_REGION"
+has AWS_REGION || save AWS_REGION "$AWS_REGION"
 
+if ! has SG; then
 vpc=$(aws ec2 create-vpc --cidr-block 10.89.0.0/16 --tag-specifications "$(tags vpc vpc)" --query Vpc.VpcId --output text)
 save VPC "$vpc"
 aws ec2 modify-vpc-attribute --vpc-id "$vpc" --enable-dns-hostnames
@@ -53,7 +58,13 @@ sg=$(aws ec2 create-security-group --vpc-id "$vpc" --group-name "$tag" --descrip
     --tag-specifications "$(tags security-group sg)" --query GroupId --output text)
 save SG "$sg"
 aws ec2 authorize-security-group-ingress --group-id "$sg" --protocol -1 --source-group "$sg" > /dev/null
+fi
+vpc=$(grep '^VPC=' "$state" | cut -d= -f2)
+subnet_a=$(grep '^SUBNET_A=' "$state" | cut -d= -f2)
+subnet_b=$(grep '^SUBNET_B=' "$state" | cut -d= -f2)
+sg=$(grep '^SG=' "$state" | cut -d= -f2)
 
+if ! has FILES_BUCKET; then
 suffix="$account-$(openssl rand -hex 3)"
 bucket() {
     aws s3api create-bucket --bucket "$1" --create-bucket-configuration LocationConstraint="$AWS_REGION" > /dev/null
@@ -64,8 +75,12 @@ bucket "$tag-$suffix"
 save BUCKET "$tag-$suffix"
 bucket "$tag-files-$suffix"
 save FILES_BUCKET "$tag-files-$suffix"
+fi
+bucket=$(grep '^BUCKET=' "$state" | cut -d= -f2)
+files_bucket=$(grep '^FILES_BUCKET=' "$state" | cut -d= -f2)
 
 # Started early: RDS and ElastiCache take the longest, and the rest is made while they come up.
+if ! has DB; then
 pg_password=$(openssl rand -hex 16)
 save PG_PASSWORD "$pg_password"
 aws rds create-db-subnet-group --db-subnet-group-name "$tag" --db-subnet-group-description "$tag" \
@@ -78,17 +93,22 @@ aws rds create-db-instance --db-instance-identifier "$tag" --engine postgres --e
     --no-publicly-accessible --no-multi-az --backup-retention-period 0 \
     --enable-performance-insights --tags "Key=Project,Value=$tag" > /dev/null
 save DB "$tag"
+fi
 
-aws elasticache create-cache-subnet-group --cache-subnet-group-name "$tag" --cache-subnet-group-description "$tag" \
+if ! has CACHE; then
+has CACHE_SUBNET_GROUP || aws elasticache create-cache-subnet-group --cache-subnet-group-name "$tag" --cache-subnet-group-description "$tag" \
     --subnet-ids "$subnet_a" "$subnet_b" > /dev/null
-save CACHE_SUBNET_GROUP "$tag"
+has CACHE_SUBNET_GROUP || save CACHE_SUBNET_GROUP "$tag"
+# Plain redis:// inside the VPC; the API's WEBINY_REDIS_URL would need rediss:// otherwise.
 aws elasticache create-replication-group --replication-group-id "$tag" --replication-group-description "$tag" \
-    --engine valkey --engine-version 8.0 --cache-node-type cache.t4g.small --num-cache-clusters 1 \
+    --engine valkey --engine-version 8.0 --cache-node-type cache.t4g.small --num-cache-clusters 1 --no-transit-encryption-enabled \
     --cache-subnet-group-name "$tag" --security-group-ids "$sg" --preferred-cache-cluster-a-zs "${AWS_REGION}a" \
     --tags "Key=Project,Value=$tag" > /dev/null
 save CACHE "$tag"
+fi
 
 role="$tag-ec2"
+if ! has ROLE; then
 aws iam create-role --role-name "$role" --assume-role-policy-document \
     '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"Service":"ec2.amazonaws.com"},"Action":"sts:AssumeRole"}]}' > /dev/null
 save ROLE "$role"
@@ -97,13 +117,15 @@ aws iam attach-role-policy --role-name "$role" --policy-arn arn:aws:iam::aws:pol
 # The runner reads the load balancer's target health and the RDS and ElastiCache metrics.
 aws iam put-role-policy --role-name "$role" --policy-name lt --policy-document "{\"Version\":\"2012-10-17\",\"Statement\":[
     {\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\",\"s3:ListBucket\",\"s3:AbortMultipartUpload\",\"s3:ListMultipartUploadParts\"],
-     \"Resource\":[\"arn:aws:s3:::$tag-$suffix\",\"arn:aws:s3:::$tag-$suffix/*\",\"arn:aws:s3:::$tag-files-$suffix\",\"arn:aws:s3:::$tag-files-$suffix/*\"]},
+     \"Resource\":[\"arn:aws:s3:::$bucket\",\"arn:aws:s3:::$bucket/*\",\"arn:aws:s3:::$files_bucket\",\"arn:aws:s3:::$files_bucket/*\"]},
     {\"Effect\":\"Allow\",\"Action\":[\"elasticloadbalancing:DescribeTargetHealth\",\"cloudwatch:GetMetricStatistics\"],\"Resource\":\"*\"}]}"
 aws iam create-instance-profile --instance-profile-name "$role" > /dev/null
 aws iam add-role-to-instance-profile --instance-profile-name "$role" --role-name "$role"
 # A new instance profile takes a few seconds before EC2 accepts it.
 sleep 15
+fi
 
+if ! has RUNNER_IP; then
 ami=$(aws ssm get-parameter --name /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64 --query Parameter.Value --output text)
 userdata=$(base64 < userdata.sh)
 launch() {
@@ -124,7 +146,11 @@ ip() { aws ec2 describe-instances --instance-ids "$1" --query 'Reservations[0].I
 save API1_IP "$(ip "$api1")"
 save API2_IP "$(ip "$api2")"
 save RUNNER_IP "$(ip "$runner")"
+fi
+api1=$(grep '^API1=' "$state" | cut -d= -f2)
+api2=$(grep '^API2=' "$state" | cut -d= -f2)
 
+if ! has LISTENER; then
 # Internal: the runner is inside the VPC, and nothing outside needs to reach the API.
 alb=$(aws elbv2 create-load-balancer --name "$tag" --scheme internal --type application \
     --subnets "$subnet_a" "$subnet_b" --security-groups "$sg" --tags "Key=Project,Value=$tag" \
@@ -145,13 +171,14 @@ aws elbv2 register-targets --target-group-arn "$tg" --targets "Id=$api1" "Id=$ap
 listener=$(aws elbv2 create-listener --load-balancer-arn "$alb" --protocol HTTP --port 80 \
     --default-actions "Type=forward,TargetGroupArn=$tg" --query 'Listeners[0].ListenerArn' --output text)
 save LISTENER "$listener"
+fi
 
 echo "waiting for RDS and ElastiCache..."
 aws rds wait db-instance-available --db-instance-identifier "$tag"
-save PG_HOST "$(aws rds describe-db-instances --db-instance-identifier "$tag" --query 'DBInstances[0].Endpoint.Address' --output text)"
+has PG_HOST || save PG_HOST "$(aws rds describe-db-instances --db-instance-identifier "$tag" --query 'DBInstances[0].Endpoint.Address' --output text)"
 while [ "$(aws elasticache describe-replication-groups --replication-group-id "$tag" --query 'ReplicationGroups[0].Status' --output text)" != available ]; do
     sleep 15
 done
-save REDIS_HOST "$(aws elasticache describe-replication-groups --replication-group-id "$tag" \
+has REDIS_HOST || save REDIS_HOST "$(aws elasticache describe-replication-groups --replication-group-id "$tag" \
     --query 'ReplicationGroups[0].NodeGroups[0].PrimaryEndpoint.Address' --output text)"
 grep -v PASSWORD "$state"
