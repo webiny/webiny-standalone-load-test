@@ -105,7 +105,7 @@ ended=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 kill $stats_pid 2> /dev/null || true
 docker stop -t 1 "$pg_sampler" > /dev/null 2>&1 || true
 
-(cd "$dir/logs" && /opt/lt/ec2-managed/api.sh logs "$started")
+ec2-managed/api.sh logs "$started" "/opt/lt/$dir/logs"
 psql "select round(total_exec_time)::text || ' ms total', calls, round(mean_exec_time::numeric, 2) || ' ms mean', left(regexp_replace(query, '\s+', ' ', 'g'), 300) from pg_stat_statements order by total_exec_time desc limit 15" > "$dir/pg-top.txt" || true
 
 # CloudWatch has the managed services' own CPU, which nothing inside the VPC can sample. Per

@@ -6,8 +6,8 @@
 #   ec2-managed/api.sh start     start both again, then wait
 #   ec2-managed/api.sh wait      wait until each process answers on its own port and the load
 #                                balancer counts both as healthy
-#   ec2-managed/api.sh logs <since>   both containers' logs since <since>, as api-1.log, api-2.log
-#                                     in the current folder
+#   ec2-managed/api.sh logs <since> <dir>   both containers' logs since <since>, as <dir>/api-1.log
+#                                           and <dir>/api-2.log
 set -euo pipefail
 cd /opt/lt
 # WEBINY_BUILD and WEBINY_PG_DATABASE from the caller (ab.sh) win over .env.
@@ -79,7 +79,7 @@ case ${1:-} in
     logs)
         for entry in "${hosts[@]}"; do
             read -r name ip <<< "$entry"
-            on "$ip" "docker logs --since '$2' lt-api" > "$name.log" 2>&1 || true
+            on "$ip" "docker logs --since '$2' lt-api" > "$3/$name.log" 2>&1 || true
         done
         ;;
     *)
