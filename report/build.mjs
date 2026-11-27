@@ -1,4 +1,5 @@
-// Renders REPORT.md to a print-styled HTML file next to it: node report/build.mjs
+// Renders a report to a print-styled HTML file in report/: node report/build.mjs [file] [cover line]
+// (default REPORT.md -> report/report.html; REPORT-x.md -> report/report-x.html).
 // Then print it to PDF: agent-browser open file://<repo>/report/report.html && agent-browser pdf REPORT.pdf
 // Image paths in REPORT.md resolve against the repository root (<base href>).
 import fs from "node:fs";
@@ -7,7 +8,11 @@ import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const md = fs.readFileSync(path.join(root, "REPORT.md"), "utf8");
+const input = process.argv[2] || "REPORT.md";
+const cover =
+    process.argv[3] || "webiny-js 6f462b597f (next) and 6.6.0-alpha.10 · standalone hosting on AWS EC2";
+const htmlName = input === "REPORT.md" ? "report.html" : `${path.basename(input, ".md").toLowerCase()}.html`;
+const md = fs.readFileSync(path.join(root, input), "utf8");
 const body = marked.parse(md, { gfm: true });
 
 const css = `
@@ -42,8 +47,9 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><base href="file:
 <body>
 <div class="cover">
   <div class="kicker">Load test report</div>
-  <div class="meta">webiny-js 6f462b597f (next) and 6.6.0-alpha.10 · standalone hosting on AWS EC2 · ${new Date().toISOString().slice(0, 10)}</div>
+  <div class="meta">${cover} · ${new Date().toISOString().slice(0, 10)}</div>
 </div>
 ${body}
 </body></html>`;
-fs.writeFileSync(path.join(root, "report", "report.html"), html);
+fs.writeFileSync(path.join(root, "report", htmlName), html);
+console.log(`report/${htmlName}`);
