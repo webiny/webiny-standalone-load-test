@@ -571,6 +571,65 @@ peaked at 116 MB. `compose.ec2.yml` now gives nginx 512 MB; it peaked at 173 MB.
 Setup changes this needed: `ec2/push.sh` starts nginx (k6 on the loadgen goes through it, and
 `ab.sh` recreates only the API and admin), and ships the alpha.12 baseline.
 
+## Published alpha: 6.6.0-alpha.13 on managed AWS services (2026-11-27)
+
+A new setup, `ec2-managed/` (its README): each API process on a c7g.large of its own (2 cores,
+4 GB, no container limits) behind an internal ALB, RDS Postgres 17 on db.m7g.large over TLS,
+ElastiCache Valkey on cache.t4g.small, uploaded files in an S3 bucket, k6 on a c7g.xlarge runner.
+alpha.13 is the first published build with S3 file storage (`<Infra.FileStorage.S3>`) and with
+streamed file delivery (webiny-js #6323). Built unlicensed from a `create-webiny-project` project
+(`--hosting-type standalone`, `storageOps: postgres`) into `builds/6.6.0-alpha.13-postgres-s3`,
+database `webiny_alpha13` (fresh install with `scripts/install.mjs`, 3,000 entries seeded in 54 s).
+alpha.12 was not run here: it has no S3 storage, so it can't share files between two machines.
+
+**File delivery (`20261127-122810-files-ramp`, `k6/files.js`).** 80% 200 KB, 15% 5 MB and 5% 50 MB
+files, `START=10 STEP=10` downloads/s. Last step under 1 s p95 for the small files: 80/s (316 ms).
+84 GB delivered in 8.5 minutes, 164 MB/s on average.
+
+| step | downloads/s | small p95 | medium p95 | large p95 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 10 | 48 ms | 82 ms | 551 ms |
+| 4 | 40 | 105 ms | 176 ms | 883 ms |
+| 6 | 60 | 169 ms | 279 ms | 1,084 ms |
+| 8 | 80 | 316 ms | 548 ms | 2,734 ms |
+| 9 | 90 (aborted) | 1,139 ms | 1,466 ms | 4,591 ms |
+
+- RSS stayed at 335-522 MB per process from the first minute to the last, at every file size. On
+  the code before #6323, delivering a file cost its whole size in RSS (a 1,024 MB file: +1,026 MB,
+  measured for the PR in a single Node process, not on this setup).
+- The limit is the Node main thread, not the network or the database: at step 9 each process was
+  at 113-120% of one core with an event-loop lag p99 of 99-158 ms. Network per API machine was
+  75-81 MB/s in and the same out (CloudWatch, 5-minute average over steps 3-8), under a c7g.large's
+  ~117 MB/s baseline. RDS CPU 3-4%.
+- 2 of 23,573 downloads got a 502 from the ALB (step 8, small files), with nothing in the API log.
+  See "ALB 502s" below.
+
+**Read ramp (`20261127-123934-read-ramp`).** Last step under 1 s p95: 200 req/s (328 ms); 220
+broke. Each process at 111-117% of one core when it broke. 1 of 69,457 requests a 502 (step 9).
+
+**Mixed ramp (`20261127-125046-mixed-ramp`).** Last step under 1 s p95: 180 req/s (202 ms); 200
+broke. Processes at 113-116% of one core; RDS CPU at most 41% (CloudWatch, per minute). On `ec2/`
+the 2-core Postgres container reached 99% on the mixed ramp; here the database is no longer close
+to the limit, and the API main thread is the only one.
+
+Not an A/B: other build, other machines. For reference, alpha.10 on `ec2/` broke reads at 180-200
+and mixed at 160-200 req/s.
+
+**ALB 502s.** `createNodeHttpServer` (api-kernel-core) leaves Node's `keepAliveTimeout` at its
+5 s default, and the ALB keeps an idle connection to a target for 60 s. When the ALB sends a request
+down a connection Node is closing, the ALB answers 502 and the API never sees the request. 3 in
+three runs here; behind nginx (`ec2/`) none, since nginx opened a new upstream connection per
+request. The usual fix is a keep-alive timeout above the load balancer's idle timeout (65 s, with
+`headersTimeout` above that).
+
+Found along the way:
+- `create-webiny-project --help` lists `--hosting-type` as `"aws"` or `"server"`; `server` (and
+  `--template standalone`) still picks the AWS template and fails with `ENOENT
+  _templates/aws/postgres`. Only `--hosting-type standalone` works.
+- `security.createApiKey` without `slug` fails with "Invalid input: expected string, received
+  undefined": `slug` is optional in the GraphQL input but required by `createApiKeyInputSchema`,
+  and the message doesn't name the field.
+
 ## Not done
 
 - Where the 12-14 ms of API CPU per read goes. Reads and mixed traffic break when the Node main
