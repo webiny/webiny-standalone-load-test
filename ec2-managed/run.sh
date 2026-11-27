@@ -33,11 +33,14 @@ set +a
 WEBINY_BUILD=${caller_build:-$WEBINY_BUILD}
 WEBINY_PG_DATABASE=${caller_db:-$WEBINY_PG_DATABASE}
 export WEBINY_BUILD WEBINY_PG_DATABASE
-API_KEY=${LT_API_KEY:-${API_KEY:-}}
-export API_KEY
 db=${WEBINY_PG_DATABASE:?}
 dc() { docker compose --project-directory /opt/lt -f ec2-managed/compose.runner.yml "$@"; }
 psql() { dc run --rm -T psql -d "$db" -At -F, -c "$1"; }
+# The load-test key of this run's database (the one with the hand-added `tasks` permission), so
+# the key always matches the database whatever .env says. LT_API_KEY overrides it.
+API_KEY=${LT_API_KEY:-$(psql "select token from webiny_core_api_keys where data like '%\"tasks\"%' limit 1")}
+[ -n "$API_KEY" ] || { echo "no load-test key in $db (scripts/install.mjs creates one)" >&2; exit 1; }
+export API_KEY
 
 dir="results/$(date +%Y%m%d-%H%M%S)-${name}"
 mkdir -p "$dir/logs"
