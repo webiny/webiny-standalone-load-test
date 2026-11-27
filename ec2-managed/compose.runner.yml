@@ -1,0 +1,46 @@
+# On the runner (ec2-managed/): k6, the Node clients from scripts/, and psql against RDS. All on
+# host networking; API_URL is the internal load balancer.
+#   docker compose --project-directory /opt/lt -f ec2-managed/compose.runner.yml run --rm k6 run /scripts/ramp.js
+services:
+    k6:
+        image: grafana/k6:latest
+        network_mode: host
+        volumes:
+            - ./k6:/scripts:ro
+            - ./results:/results
+        environment:
+            API_URL: http://${ALB_DNS:?set ALB_DNS}
+            API_KEY: ${API_KEY:-}
+            # files.js logs in as the admin user to upload its files.
+            ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+            ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+        ulimits:
+            nofile: 65536
+
+    client:
+        image: node:24-slim
+        network_mode: host
+        working_dir: /lt
+        volumes:
+            - ./scripts:/lt/scripts:ro
+            - ./results:/results
+        env_file: .env
+        environment:
+            API_URL: http://${ALB_DNS:?set ALB_DNS}
+            API_KEY: ${API_KEY:-}
+        ulimits:
+            nofile: 65536
+
+    psql:
+        image: postgres:17
+        network_mode: host
+        entrypoint: ["psql"]
+        volumes:
+            - /etc/rds-ca.pem:/etc/rds-ca.pem:ro
+            - /tmp:/tmp
+        environment:
+            PGHOST: ${PG_HOST:?set PG_HOST}
+            PGUSER: postgres
+            PGPASSWORD: ${PG_PASSWORD:?set PG_PASSWORD}
+            PGSSLMODE: verify-full
+            PGSSLROOTCERT: /etc/rds-ca.pem

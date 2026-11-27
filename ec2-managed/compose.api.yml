@@ -1,0 +1,35 @@
+# On each API machine (ec2-managed/): one API process with the whole machine to itself, no CPU or
+# memory limit, as it would run in production. Host networking, so the load balancer reaches it on
+# port 3000 directly. Postgres, Valkey and the files bucket are the managed services from up.sh;
+# their settings come from /opt/lt/.env, written by push.sh.
+#   docker compose --project-directory /opt/lt -f ec2-managed/compose.api.yml up -d
+# WEBINY_BUILD and WEBINY_PG_DATABASE can be overridden from the shell, which is how ab.sh switches
+# builds.
+services:
+    api:
+        image: node:24-slim
+        container_name: lt-api
+        network_mode: host
+        working_dir: /app
+        # monitor.mjs prints RSS and event-loop lag every 5 s as LTMON lines.
+        command: ["node", "--import", "/monitor/monitor.mjs", "start.mjs"]
+        volumes:
+            - ./builds/${WEBINY_BUILD:?set WEBINY_BUILD}/api:/app:ro
+            - ./monitor:/monitor:ro
+            - /etc/rds-ca.pem:/etc/rds-ca.pem:ro
+            # Only for builds made with local file storage (alpha.12 and older). An S3 build never
+            # writes here, and files uploaded through one machine are not on the other one.
+            - storage:/storage
+        env_file: .env
+        environment:
+            PORT: "3000"
+            WEBINY_PG_DATABASE: ${WEBINY_PG_DATABASE:?set WEBINY_PG_DATABASE}
+            WEBINY_LOCAL_STORAGE_PATH: /storage
+            LT_PROC_NAME: ${LT_PROC_NAME:?set LT_PROC_NAME}
+        restart: unless-stopped
+        stop_grace_period: 30s
+        ulimits:
+            nofile: 65536
+
+volumes:
+    storage:
