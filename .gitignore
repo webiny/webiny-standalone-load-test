@@ -8,3 +8,4 @@ report/node_modules/
 report/report.html
 ec2-managed/state.env*
 ec2-managed/.ssh/
+report/report-*.html

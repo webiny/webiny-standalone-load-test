@@ -1,0 +1,8 @@
+name: files-ramp
+started: 2026-11-27T12:28:10Z
+build: 6.6.0-alpha.13-postgres-s3
+database: webiny_alpha13
+k6: files.js -e START=10 -e STEP=10
+WEBINY_PG_POOL_MAX: 10 (default)
+host: EC2 managed: 2x c7g.large API, RDS db.m7g.large, ElastiCache cache.t4g.small, ALB; runner c7g.xlarge
+API: http://internal-webiny-lt-managed-1058178176.eu-central-1.elb.amazonaws.com (internal ALB) -> api-1 10.89.1.90, api-2 10.89.1.99, port 3000, no container limits
