@@ -679,10 +679,37 @@ Setup changes this needed:
 
 Runs: `20261204-093734-files-ramp-alpha14` to `20261204-120018-mixed-ramp-alpha15`.
 
+## Where a read spends its time (alpha.15, 2026-12-04)
+
+On EC2 a read takes about 17 ms (p50 at low load). Of that, the API uses 11-12 ms of CPU
+(`scripts/cpu-per-req.mjs`), and Postgres spends about 1.6 ms executing queries: 96.6 s of
+statement time over about 60,400 requests in `20261204-115030-read-ramp-alpha15` (`pg-top.txt`).
+The rest is network round trips and waiting. So the time is in the API process.
+
+CPU profile of api-1 on the local stack (`compose.profile.yml`), alpha.15, 60 reads/s for 3 minutes,
+`results/profiles/CPU.20261204-alpha15-read60.cpuprofile`. Mac numbers, so only the shares count.
+Share of the busy CPU (not idle), inclusive:
+
+| what | share |
+| --- | ---: |
+| per-request DI setup: `registerApiRequestStack` registers every feature into a new container | ~15% |
+| gunzip of stored CMS entries (`decompress`, called from `loadEntries`) | ~12% |
+| garbage collector | ~10% |
+| knex query building and running | ~5% |
+| the rest of the app code, spread thin (GraphQL execution, resolvers, DI resolve) | the remainder |
+
+The published build has no source maps, so names come from the minified bundle. The
+request-stack setup was found by reading the function that calls `register` (it registers every
+feature and awaits each transport hook).
+
+On the database side, the largest single item is `EXPLAIN (FORMAT JSON)` on `webiny_cms_search`
+(`estimateMatches` in api-headless-cms-pg): 19,102 runs at 1.28 ms, about 25% of statement time. Its
+cache (`estimateTtlMs`) mostly misses here because k6 picks random filter values. Real traffic
+repeats filters more.
+
 ## Not done
 
-- Where the 12-14 ms of API CPU per read goes. Reads and mixed traffic break when the Node main
-  thread is full, so a CPU profile at ~150 req/s on EC2 is the next step for the read path.
+- A CPU profile on EC2 with source maps, to name the app code behind the remainder.
 - Scenario 3 on EC2 at a lower rate, to find where the due moment stops OOM-killing the processes.
 - Websockets (scenario 2) on EC2; the 5,000-socket numbers are from the Mac.
 - Two API processes on one SQLite file (`SQLITE_BUSY`).
