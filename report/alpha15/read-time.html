@@ -42,6 +42,7 @@
       <div class="seg" style="flex: 3.4"><b>network, waiting</b><span>~3.4 ms</span></div>
     </div>
     <div class="scale"><span>0 ms</span><span>17 ms</span></div>
+    <div class="note">This is the work in one request. Under load the work stays the same (11-12 ms CPU at every step), but requests wait for the busy main thread: at 180 req/s the p50 is 40 ms and the p95 183 ms.</div>
   </div>
 
   <div class="block">

@@ -138,7 +138,7 @@
   <text x="1060" y="742" class="l">builds in, results out</text>
 
   <text x="30" y="800" class="h">Results</text>
-  <text x="30" y="822" class="z">One run per build. Ramps step by 20 req/s (files by 10/s); runs of the same build differ by up to one step.</text>
+  <text x="30" y="822" class="z">Each cell: the highest load that stayed under 1 s, then the p95 response time at that load. One run per build; ramps step by 20 req/s (files by 10/s); runs of one build differ by up to one step.</text>
   <rect x="1110" y="842" width="280" height="322" rx="8" class="hl"/>
   <text x="30" y="868" class="t">Test</text>
   <text x="572" y="868" class="t">alpha.13</text>
@@ -146,19 +146,19 @@
   <text x="1132" y="868" class="t">alpha.15</text>
   <line x1="30" y1="882" x2="1390" y2="882" stroke="#2b2d30" stroke-width="1.5"/>
   <text x="30" y="910" class="t" style="font-weight:500">Reads (CMS list + get)</text>
-  <text x="290" y="910" class="s">last step with p95 under 1 s</text>
+  <text x="290" y="910" class="s">max load · p95 at that load</text>
   <text x="572" y="910" class="t" style="font-weight:500">200 req/s · 328 ms</text>
   <text x="852" y="910" class="t" style="font-weight:500">200 req/s · 385 ms</text>
   <text x="1132" y="910" class="t" style="font-weight:500">180 req/s · 183 ms</text>
   <line x1="30" y1="924" x2="1390" y2="924" stroke="#222426" stroke-width="1"/>
   <text x="30" y="950" class="t" style="font-weight:500">90% reads, 10% writes</text>
-  <text x="290" y="950" class="s">last step with p95 under 1 s</text>
+  <text x="290" y="950" class="s">max load · p95 at that load</text>
   <text x="572" y="950" class="t" style="font-weight:500">180 req/s · 202 ms</text>
   <text x="852" y="950" class="t" style="font-weight:500">180 req/s · 235 ms</text>
   <text x="1132" y="950" class="t" style="font-weight:500">180 req/s · 369 ms</text>
   <line x1="30" y1="964" x2="1390" y2="964" stroke="#222426" stroke-width="1"/>
   <text x="30" y="990" class="t" style="font-weight:500">File downloads</text>
-  <text x="290" y="990" class="s">last step, small-file p95 under 1 s</text>
+  <text x="290" y="990" class="s">max downloads/s · p95, 200 KB files</text>
   <text x="572" y="990" class="t" style="font-weight:500">80/s · 316 ms</text>
   <text x="852" y="990" class="t" style="font-weight:500">70/s · 186 ms</text>
   <text x="1132" y="990" class="t" style="font-weight:500">80/s · 608 ms</text>
