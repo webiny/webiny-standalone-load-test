@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #18191a; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #bcbec4; padding: 34px 40px; width: 1120px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; }
+  .sub { color: #7a7e85; font-size: 13.5px; margin-bottom: 30px; }
+  h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+  .bar { display: flex; height: 58px; border-radius: 8px; overflow: hidden; border: 1px solid #2b2d30; }
+  .seg { display: flex; flex-direction: column; justify-content: center; padding: 0 12px; font-size: 13.5px; background: #222426; border-right: 2px solid #18191a; white-space: nowrap; overflow: hidden; }
+  .seg b { font-size: 15px; }
+  .seg span { color: #7a7e85; font-size: 12px; }
+  .hl { background: #1d2a44; outline: 2px solid #3574f0; outline-offset: -2px; }
+  .api { background: #2a2c2f; }
+  .scale { display: flex; justify-content: space-between; color: #7a7e85; font-size: 12px; margin: 6px 2px 0; }
+  .block { margin-bottom: 34px; }
+  .rows { display: grid; grid-template-columns: 330px 1fr 70px; row-gap: 10px; align-items: center; }
+  .rows .n { font-size: 14px; }
+  .rows .n small { display: block; color: #7a7e85; font-size: 12px; margin-top: 2px; }
+  .track { background: #1f2022; height: 22px; border-radius: 5px; border: 1px solid #2b2d30; }
+  .fill { height: 100%; border-radius: 4px; background: #4a4e54; }
+  .fill.hl { background: #3574f0; outline: none; }
+  .pct { text-align: right; font-size: 14px; font-weight: 600; }
+  .note { color: #7a7e85; font-size: 12.5px; margin-top: 10px; line-height: 1.5; }
+  .db { display: flex; gap: 18px; }
+  .card { flex: 1; background: #222426; border: 1px solid #2b2d30; border-radius: 8px; padding: 14px 16px; font-size: 13.5px; line-height: 1.5; }
+  .card b { font-size: 14.5px; }
+  .card .k { color: #7a7e85; font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <h1>Where a CMS read spends its time (Webiny standalone, 6.6.0-alpha.15)</h1>
+  <div class="sub">Read = CMS list or get through GraphQL. 2 API machines (c7g.large) behind an ALB, RDS Postgres 17, 2026-12-04.</div>
+
+  <div class="block">
+    <h2>One read, about 17 ms (p50 at low load, EC2)</h2>
+    <div class="bar">
+      <div class="seg hl" style="flex: 12"><b>API process CPU · ~12 ms</b><span>Node main thread, measured per request on the API machines</span></div>
+      <div class="seg" style="flex: 1.6"><b>DB</b><span>1.6 ms</span></div>
+      <div class="seg" style="flex: 3.4"><b>network, waiting</b><span>~3.4 ms</span></div>
+    </div>
+    <div class="scale"><span>0 ms</span><span>17 ms</span></div>
+  </div>
+
+  <div class="block">
+    <h2>Inside the ~12 ms of API CPU (share of busy CPU, CPU profile)</h2>
+    <div class="rows">
+      <div class="n">Rebuild the DI container per request<small>registerApiRequestStack registers every feature into a new container</small></div>
+      <div class="track"><div class="fill hl" style="width: 15.5%"></div></div><div class="pct">~15%</div>
+
+      <div class="n">Unzip stored CMS entries<small>gzip, in loadEntries</small></div>
+      <div class="track"><div class="fill hl" style="width: 12%"></div></div><div class="pct">~12%</div>
+
+      <div class="n">Garbage collector</div>
+      <div class="track"><div class="fill" style="width: 10%"></div></div><div class="pct">~10%</div>
+
+      <div class="n">knex<small>build and send the SQL</small></div>
+      <div class="track"><div class="fill" style="width: 5%"></div></div><div class="pct">~5%</div>
+
+      <div class="n">Everything else<small>GraphQL execution, resolvers, DI resolve: spread thin, no single big item</small></div>
+      <div class="track"><div class="fill" style="width: 57.5%"></div></div><div class="pct">~58%</div>
+    </div>
+    <div class="note">One profile of api-1 at 60 reads/s for 3 minutes on a local copy of the same stack; only the shares are used. The published build has no source maps, so names come from the minified bundle.</div>
+  </div>
+
+  <div class="block" style="margin-bottom: 0">
+    <h2>Inside the 1.6 ms of database time</h2>
+    <div class="db">
+      <div class="card"><b>EXPLAIN before list queries · ~25%</b><br>estimateMatches (api-headless-cms-pg) asks the planner how many rows match. 19,102 runs at 1.28 ms. Its cache rarely hits with the test's random filters.</div>
+      <div class="card"><b>Load entries by id · ~15%</b><br>60,376 runs at 0.25 ms.</div>
+      <div class="card"><b>List search queries · most of the rest</b><br>0.2-1.7 ms each, depending on filter and sort.</div>
+    </div>
+  </div>
+</body>
+</html>
