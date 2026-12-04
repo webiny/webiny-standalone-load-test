@@ -20,7 +20,7 @@
 </style>
 </head>
 <body>
-<svg width="1420" height="1190" viewBox="0 0 1420 1190">
+<svg width="1420" height="1560" viewBox="0 0 1420 1560">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#7a7e85"/>
@@ -187,6 +187,43 @@
   <text x="852" y="1150" class="t" style="font-weight:500">57 s</text>
   <text x="1132" y="1150" class="t" style="font-weight:500">80 s</text>
   <line x1="30" y1="1164" x2="1390" y2="1164" stroke="#222426" stroke-width="1"/>
+
+  <text x="30" y="1230" class="h">Monthly cost on AWS (estimate)</text>
+  <text x="30" y="1252" class="z">eu-central-1, on-demand list prices, 730 hours a month, not checked against the current price list. No Webiny license included.</text>
+  <rect x="1000" y="1358" width="390" height="40" rx="8" class="hl"/>
+  <text x="30" y="1298" class="t">Setup</text>
+  <text x="1012" y="1298" class="t">Cost</text>
+  <line x1="30" y1="1312" x2="1390" y2="1312" stroke="#2b2d30" stroke-width="1.5"/>
+  <text x="30" y="1340" class="t" style="font-weight:500">This test stack</text>
+  <text x="290" y="1340" class="s">2 API machines, RDS, Valkey, ALB, plus the k6 runner</text>
+  <text x="1012" y="1340" class="t" style="font-weight:500">~$510 / month</text>
+  <text x="1160" y="1340" class="s">today's run: ~2.8 h, about $3-4</text>
+  <line x1="30" y1="1354" x2="1390" y2="1354" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1380" class="t" style="font-weight:500">Same setup for a customer</text>
+  <text x="290" y="1380" class="s">2 API machines, RDS, Valkey, ALB (no runner)</text>
+  <text x="1012" y="1380" class="t" style="font-weight:500">~$365 / month</text>
+  <text x="1160" y="1380" class="s">handled 180-200 CMS reads/s here</text>
+  <line x1="30" y1="1394" x2="1390" y2="1394" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1420" class="t" style="font-weight:500">With failover</text>
+  <text x="290" y="1420" class="s">+ RDS Multi-AZ, + one Valkey replica</text>
+  <text x="1012" y="1420" class="t" style="font-weight:500">~$550 / month</text>
+  <text x="1160" y="1420" class="s"></text>
+  <line x1="30" y1="1434" x2="1390" y2="1434" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1460" class="t" style="font-weight:500">Small site</text>
+  <text x="290" y="1460" class="s">1 API machine, RDS db.t4g.small, no Valkey, no ALB</text>
+  <text x="1012" y="1460" class="t" style="font-weight:500">~$60-90 / month</text>
+  <text x="1160" y="1460" class="s">no failover; not load-tested</text>
+  <line x1="30" y1="1474" x2="1390" y2="1474" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1500" class="t" style="font-weight:500">Traffic, on top</text>
+  <text x="290" y="1500" class="s">downloads to the internet, plus ALB per-GB charge</text>
+  <text x="1012" y="1500" class="t" style="font-weight:500">~$0.09 / GB</text>
+  <text x="1160" y="1500" class="s">about $100 per TB a month</text>
+  <line x1="30" y1="1514" x2="1390" y2="1514" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1540" class="t" style="font-weight:500">1-year Savings Plan</text>
+  <text x="290" y="1540" class="s">EC2 and RDS lines</text>
+  <text x="1012" y="1540" class="t" style="font-weight:500">30-40% less</text>
+  <text x="1160" y="1540" class="s"></text>
+  <line x1="30" y1="1554" x2="1390" y2="1554" stroke="#222426" stroke-width="1"/>
 </svg>
 </body>
 </html>
