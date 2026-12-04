@@ -1,0 +1,15 @@
+260 ms total,19649,0.01 ms mean,select * from "webiny_core_tenants" where "id" in ($1)
+209 ms total,19301,0.01 ms mean,select * from "webiny_core_key_value" where "scopedKey" = $1 limit $2
+63 ms total,1,63.02 ms mean,SELECT E.NAME, X.EXTVERSION, X.EXTVERSION=E.DEFAULT_VERSION IS_DEFAULT_VERSION FROM PG_CATALOG.PG_AVAILABLE_EXTENSIONS() E INNER JOIN PG_EXTENSION X ON (E.NAME=X.EXTNAME)
+60 ms total,54,1.11 ms mean,EXPLAIN (FORMAT JSON) SELECT $2 FROM "webiny_cms_search" WHERE (tok @> $1::text[])
+31 ms total,81,0.38 ms mean,update "webiny_cms_entries" set "tenant" = $1, "model_id" = $2, "id" = $3, "entry_id" = $4, "version" = $5, "wby_deleted" = $6, "data" = $7 where "tenant" = $8 and "model_id" = $9 and "id" = $10
+28 ms total,460,0.06 ms mean,select pid, usename, client_addr, client_hostname, wait_event_type, wait_event_type || $1 || wait_event as wait_event, query, datname, application_name, backend_type, trunc(extract($2 from backend_start))::integer as backend_start, query_id from pg_stat_activity w where w.state = $3 and COALESCE(w.w
+23 ms total,9,2.53 ms mean,EXPLAIN (FORMAT JSON) SELECT $3 FROM "webiny_cms_search" WHERE scope_id = $1 AND view = $2 AND ix
+21 ms total,9,2.31 ms mean,EXPLAIN (FORMAT JSON) SELECT $2 FROM "webiny_cms_search" WHERE (tok && $1::text[])
+17 ms total,27,0.64 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n3", "n8", "scope_id", "t1", "t10", "t12", "t17", "t18", "t2", "t22", "t23", "t24", "t3", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20
+17 ms total,8,2.12 ms mean,EXPLAIN (FORMAT JSON) SELECT $2 FROM "webiny_cms_search" WHERE scope_id = $1 AND ix
+16 ms total,27,0.60 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n2", "n3", "n8", "n9", "scope_id", "t1", "t10", "t11", "t12", "t17", "t18", "t2", "t22", "t23", "t26", "t3", "t4", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15
+16 ms total,27,0.58 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n18", "n19", "n2", "n3", "n8", "n9", "scope_id", "t1", "t10", "t11", "t12", "t17", "t18", "t2", "t22", "t23", "t25", "t26", "t3", "t4", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $1
+16 ms total,27,0.58 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n3", "n8", "scope_id", "t1", "t10", "t12", "t17", "t18", "t2", "t22", "t23", "t26", "t3", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20
+15 ms total,162,0.09 ms mean,delete from "webiny_cms_search" where "scope_id" = $1 and entry_id = ANY($2::text[])
+15 ms total,27,0.56 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n18", "n2", "n3", "n8", "n9", "scope_id", "t1", "t10", "t11", "t12", "t17", "t18", "t2", "t22", "t23", "t25", "t26", "t3", "t4", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,

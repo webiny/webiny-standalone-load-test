@@ -1,0 +1,192 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #18191a; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  svg { display: block; }
+  .box { fill: #222426; stroke: #2b2d30; stroke-width: 1.5; }
+  .hl { fill: #1d2a44; stroke: #3574f0; stroke-width: 2; }
+  .zone { fill: none; stroke: #3a3d41; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .vpc { fill: #1c1d1f; stroke: #2b2d30; stroke-width: 1.5; }
+  .t { fill: #bcbec4; font-size: 15px; font-weight: 600; }
+  .s { fill: #bcbec4; font-size: 12.5px; opacity: .82; }
+  .z { fill: #7a7e85; font-size: 12.5px; }
+  .h { fill: #bcbec4; font-size: 20px; font-weight: 600; }
+  .a { stroke: #7a7e85; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+  .ad { stroke: #7a7e85; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#arr); }
+  .l { fill: #7a7e85; font-size: 12px; }
+</style>
+</head>
+<body>
+<svg width="1420" height="1190" viewBox="0 0 1420 1190">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7a7e85"/>
+    </marker>
+  </defs>
+
+  <text x="30" y="40" class="h">Standalone load test on managed AWS services (eu-central-1)</text>
+  <text x="30" y="62" class="z">Same setup for every build: alpha.13 on 2026-11-27, alpha.14 and alpha.15 on 2026-12-04. Load from k6 on the runner, through the ALB.</text>
+
+  <!-- Mac -->
+  <rect x="30" y="100" width="180" height="100" rx="8" class="box"/>
+  <text x="46" y="128" class="t">Mac</text>
+  <text x="46" y="150" class="s">up.sh, push.sh, pull.sh</text>
+  <text x="46" y="168" class="s">no inbound access;</text>
+  <text x="46" y="186" class="s">commands go over SSM</text>
+
+  <!-- VPC -->
+  <rect x="240" y="88" width="935" height="645" rx="12" class="vpc"/>
+  <text x="258" y="112" class="z">VPC 10.89.0.0/16 · security group: everything inside the VPC can reach everything, nothing from outside</text>
+
+  <!-- AZs -->
+  <rect x="256" y="126" width="650" height="590" rx="10" class="zone"/>
+  <text x="272" y="148" class="z">AZ eu-central-1a · subnet 10.89.1.0/24 · all EC2 machines</text>
+  <rect x="920" y="126" width="238" height="590" rx="10" class="zone"/>
+  <text x="936" y="148" class="z">AZ eu-central-1b · 10.89.2.0/24</text>
+  <text x="936" y="166" class="z">only because the ALB, RDS and</text>
+  <text x="936" y="182" class="z">ElastiCache need two zones</text>
+
+  <!-- runner -->
+  <rect x="280" y="168" width="250" height="140" rx="8" class="box"/>
+  <text x="296" y="194" class="t">EC2 runner · c7g.xlarge</text>
+  <text x="296" y="216" class="s">k6: sends the load</text>
+  <text x="296" y="234" class="s">Node scripts: install, seed</text>
+  <text x="296" y="252" class="s">psql: reset the database per run</text>
+  <text x="296" y="270" class="s">samplers: CPU, RSS, CloudWatch</text>
+  <text x="296" y="288" class="s">builds alpha.15 (Linux arm64)</text>
+
+  <!-- ALB -->
+  <rect x="610" y="196" width="270" height="84" rx="8" class="box"/>
+  <text x="626" y="222" class="t">Application Load Balancer</text>
+  <text x="626" y="244" class="s">internal, round-robin, :80 → :3000</text>
+  <text x="626" y="262" class="s">idle timeout 60 s · deregistration 30 s</text>
+
+  <!-- APIs -->
+  <rect x="470" y="362" width="200" height="116" rx="8" class="hl"/>
+  <text x="486" y="388" class="t">EC2 api-1 · c7g.large</text>
+  <text x="486" y="409" class="s">2 Graviton cores, 4 GB</text>
+  <text x="486" y="427" class="s">one Webiny API process</text>
+  <text x="486" y="445" class="s">in Docker, no limits</text>
+  <text x="486" y="463" class="s">keep-alive 65 s</text>
+
+  <rect x="690" y="362" width="200" height="116" rx="8" class="hl"/>
+  <text x="706" y="388" class="t">EC2 api-2 · c7g.large</text>
+  <text x="706" y="409" class="s">2 Graviton cores, 4 GB</text>
+  <text x="706" y="427" class="s">one Webiny API process</text>
+  <text x="706" y="445" class="s">in Docker, no limits</text>
+  <text x="706" y="463" class="s">keep-alive 65 s</text>
+
+  <!-- RDS / Valkey -->
+  <rect x="280" y="580" width="220" height="120" rx="8" class="box"/>
+  <text x="296" y="606" class="t">RDS Postgres 17</text>
+  <text x="296" y="627" class="s">db.m7g.large, 2 vCPU, 8 GB</text>
+  <text x="296" y="645" class="s">single-AZ, TLS</text>
+  <text x="296" y="663" class="s">CMS data, scheduler claims,</text>
+  <text x="296" y="681" class="s">websocket registry</text>
+
+  <rect x="530" y="580" width="210" height="120" rx="8" class="box"/>
+  <text x="546" y="606" class="t">ElastiCache Valkey 8</text>
+  <text x="546" y="627" class="s">cache.t4g.small, one node</text>
+  <text x="546" y="645" class="s">websocket messages</text>
+  <text x="546" y="663" class="s">between api-1 and api-2</text>
+
+  <!-- S3 (regional, outside the VPC) -->
+  <text x="1210" y="380" class="z">S3 (regional, outside the VPC)</text>
+  <rect x="1210" y="400" width="200" height="116" rx="8" class="box"/>
+  <text x="1226" y="426" class="t">S3 files bucket</text>
+  <text x="1226" y="447" class="s">uploaded files, shared</text>
+  <text x="1226" y="465" class="s">by both API machines</text>
+  <text x="1226" y="483" class="s">(instance role, no keys)</text>
+
+  <rect x="1210" y="580" width="200" height="104" rx="8" class="box"/>
+  <text x="1226" y="606" class="t">S3 transfer bucket</text>
+  <text x="1226" y="627" class="s">builds, env files,</text>
+  <text x="1226" y="645" class="s">dumps, results</text>
+
+  <!-- arrows -->
+  <path d="M210,150 C240,150 250,214 278,220" class="ad"/>
+  <text x="216" y="138" class="l">SSM</text>
+
+  <path d="M530,238 L608,238" class="a"/>
+  <text x="540" y="230" class="l">HTTP load</text>
+
+  <path d="M690,280 L590,360" class="a"/>
+  <path d="M790,280 L790,360" class="a"/>
+
+  <path d="M420,308 C420,340 440,370 468,386" class="ad"/>
+  <text x="356" y="352" class="l">SSH: start / stop</text>
+
+  <path d="M520,478 L420,578" class="a"/>
+  <path d="M720,478 L460,578" class="a"/>
+  <text x="372" y="540" class="l">SQL over TLS</text>
+
+  <path d="M600,478 L610,578" class="a"/>
+  <path d="M770,478 L680,578" class="a"/>
+  <text x="684" y="540" class="l">pub/sub</text>
+
+  <path d="M890,420 C1000,420 1100,440 1208,445" class="a"/>
+  <path d="M670,470 C740,530 1000,520 1208,485" class="a"/>
+  <text x="1000" y="540" class="l">get / put objects</text>
+
+  <path d="M300,308 L300,578" class="ad"/>
+  <text x="306" y="470" class="l">psql</text>
+
+  <path d="M280,296 L248,296 L248,748 L1310,748 L1310,688" class="ad"/>
+  <text x="1060" y="742" class="l">builds in, results out</text>
+
+  <text x="30" y="800" class="h">Results</text>
+  <text x="30" y="822" class="z">One run per build. Ramps step by 20 req/s (files by 10/s); runs of the same build differ by up to one step.</text>
+  <rect x="1110" y="842" width="280" height="322" rx="8" class="hl"/>
+  <text x="30" y="868" class="t">Test</text>
+  <text x="572" y="868" class="t">alpha.13</text>
+  <text x="852" y="868" class="t">alpha.14</text>
+  <text x="1132" y="868" class="t">alpha.15</text>
+  <line x1="30" y1="882" x2="1390" y2="882" stroke="#2b2d30" stroke-width="1.5"/>
+  <text x="30" y="910" class="t" style="font-weight:500">Reads (CMS list + get)</text>
+  <text x="290" y="910" class="s">last step with p95 under 1 s</text>
+  <text x="572" y="910" class="t" style="font-weight:500">200 req/s · 328 ms</text>
+  <text x="852" y="910" class="t" style="font-weight:500">200 req/s · 385 ms</text>
+  <text x="1132" y="910" class="t" style="font-weight:500">180 req/s · 183 ms</text>
+  <line x1="30" y1="924" x2="1390" y2="924" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="950" class="t" style="font-weight:500">90% reads, 10% writes</text>
+  <text x="290" y="950" class="s">last step with p95 under 1 s</text>
+  <text x="572" y="950" class="t" style="font-weight:500">180 req/s · 202 ms</text>
+  <text x="852" y="950" class="t" style="font-weight:500">180 req/s · 235 ms</text>
+  <text x="1132" y="950" class="t" style="font-weight:500">180 req/s · 369 ms</text>
+  <line x1="30" y1="964" x2="1390" y2="964" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="990" class="t" style="font-weight:500">File downloads</text>
+  <text x="290" y="990" class="s">last step, small-file p95 under 1 s</text>
+  <text x="572" y="990" class="t" style="font-weight:500">80/s · 316 ms</text>
+  <text x="852" y="990" class="t" style="font-weight:500">70/s · 186 ms</text>
+  <text x="1132" y="990" class="t" style="font-weight:500">80/s · 608 ms</text>
+  <line x1="30" y1="1004" x2="1390" y2="1004" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1030" class="t" style="font-weight:500">API CPU per read</text>
+  <text x="290" y="1030" class="s">at 180 req/s, both machines</text>
+  <text x="572" y="1030" class="t" style="font-weight:500">11.8 ms</text>
+  <text x="852" y="1030" class="t" style="font-weight:500">11.4 ms</text>
+  <text x="1132" y="1030" class="t" style="font-weight:500">10.9 ms</text>
+  <line x1="30" y1="1044" x2="1390" y2="1044" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1070" class="t" style="font-weight:500">502s from the load balancer</text>
+  <text x="290" y="1070" class="s">all three ramps</text>
+  <text x="572" y="1070" class="t" style="font-weight:500">3</text>
+  <text x="852" y="1070" class="t" style="font-weight:500">0</text>
+  <text x="1132" y="1070" class="t" style="font-weight:500">0</text>
+  <line x1="30" y1="1084" x2="1390" y2="1084" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1110" class="t" style="font-weight:500">Failed requests</text>
+  <text x="290" y="1110" class="s">all three ramps</text>
+  <text x="572" y="1110" class="t" style="font-weight:500">3</text>
+  <text x="852" y="1110" class="t" style="font-weight:500">0</text>
+  <text x="1132" y="1110" class="t" style="font-weight:500">0</text>
+  <line x1="30" y1="1124" x2="1390" y2="1124" stroke="#222426" stroke-width="1"/>
+  <text x="30" y="1150" class="t" style="font-weight:500">Seed 3,000 entries</text>
+  <text x="290" y="1150" class="s">fresh database, through the API</text>
+  <text x="572" y="1150" class="t" style="font-weight:500">54 s</text>
+  <text x="852" y="1150" class="t" style="font-weight:500">57 s</text>
+  <text x="1132" y="1150" class="t" style="font-weight:500">80 s</text>
+  <line x1="30" y1="1164" x2="1390" y2="1164" stroke="#222426" stroke-width="1"/>
+</svg>
+</body>
+</html>

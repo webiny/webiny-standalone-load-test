@@ -630,6 +630,55 @@ Found along the way:
   undefined": `slug` is optional in the GraphQL input but required by `createApiKeyInputSchema`,
   and the message doesn't name the field.
 
+## Published alphas: 6.6.0-alpha.14 and alpha.15 on managed AWS services (2026-12-04)
+
+The same `ec2-managed/` setup and the same three ramps as alpha.13, with the same parameters. A new
+stack from `up.sh`, removed with `down.sh` the same day. Each build had its own fresh database
+(`webiny_alpha14`, `webiny_alpha15`), installed with `scripts/install.mjs` and seeded with 3,000
+entries. Picture of the setup with the numbers: `report/alpha15/setup-and-results.png`.
+
+What changed since alpha.13:
+- alpha.14 has the keep-alive fix (webiny-js #6330): the API keeps idle connections for 65 s, above
+  the ALB's 60 s idle timeout. This was finding A of the alpha.13 round.
+- alpha.15 (released from `7dd4eb467c`) also has image resizing on standalone (#6378). None of the
+  three ramps use it: `files.js` uploads `application/octet-stream`.
+
+Last step with p95 under 1 s (files: small-file p95), and API CPU per read at 180 req/s
+(`scripts/cpu-per-req.mjs`):
+
+| | alpha.13 | alpha.14 | alpha.15 |
+| --- | --- | --- | --- |
+| reads | 200 req/s, 328 ms | 200 req/s, 385 ms | 180 req/s, 183 ms |
+| mixed | 180 req/s, 202 ms | 180 req/s, 235 ms | 180 req/s, 369 ms |
+| files | 80/s, 316 ms | 70/s, 186 ms | 80/s, 608 ms |
+| API CPU per read | 11.8 ms | 11.4 ms | 10.9 ms |
+| ALB 502s | 3 | 0 | 0 |
+| seed 3,000 entries | 54 s | 57 s | 80 s |
+
+- The keep-alive fix works. 0 ALB 502s and 0 failed requests in six runs; alpha.13 had 3 502s in
+  three.
+- No performance change between the builds. Every build stays within one step of the others, the
+  same spread as repeat runs of one build on `ec2/`. alpha.15 broke reads at 200 req/s, a step
+  before the other two, but its CPU per read is the same or lower, so the API did not get slower.
+- Seeding took 80 s on alpha.15 against 54-57 s before, one run each. The mixed ramp (10% writes)
+  shows no difference, so this is not confirmed as a write regression. Worth a second look if it
+  repeats.
+
+Setup changes this needed:
+- The builds now come from Linux arm64. `sharp` in the build matches the API machines
+  (`@img/sharp-linux-arm64`); earlier builds made on macOS carried the darwin binary.
+  alpha.14 was built in a `node:24` linux/arm64 container on the Mac; alpha.15 on the runner,
+  because Docker Desktop stopped starting containers with a bind mount.
+- alpha.15 takes no secrets in `webiny.config.tsx` (`Infra.Crypto.Encryption` without `passphrase`
+  fails validation). The project is the alpha.15 `standalone/postgres` template plus
+  `<Infra.FileStorage.S3 bucket={process.env.WEBINY_S3_BUCKET} />` and the new
+  `@webiny/self-hosted-auth-sql`. The four secrets come from the environment, which `push.sh`
+  already passed.
+- New packages showed up on npm about 5 minutes after the release run finished; `npm view` kept
+  answering "not found" from its cache for a few minutes more.
+
+Runs: `20261204-093734-files-ramp-alpha14` to `20261204-120018-mixed-ramp-alpha15`.
+
 ## Not done
 
 - Where the 12-14 ms of API CPU per read goes. Reads and mixed traffic break when the Node main
@@ -637,5 +686,5 @@ Found along the way:
 - Scenario 3 on EC2 at a lower rate, to find where the due moment stops OOM-killing the processes.
 - Websockets (scenario 2) on EC2; the 5,000-socket numbers are from the Mac.
 - Two API processes on one SQLite file (`SQLITE_BUSY`).
-- `sharp` is bundled for darwin only (the build ran on macOS); image processing on upload was not
-  tested.
+- Image processing (upload and `?width=` resizing) under load. The builds now carry the Linux
+  `sharp`, so this can run on `ec2-managed/`.
