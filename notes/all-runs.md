@@ -15,8 +15,8 @@
   memory growth in 60 minutes.
 - **Published alpha.** `6.6.0-alpha.10` performs the same as the source build (level or one ramp
   step better).
-- **Next.** Findings in `findings/` are issue drafts, none filed. Fix 06 first: it is the only one
-  that takes the API down.
+- **Next.** Findings in `findings/` are drafts. Status on 2026-12-07 (webiny-js `7dd4eb467c`): 02 and
+  06 fixed, 05 closed, 10 is SQLite only; 01, 03, 04, 07, 08 and 09 still open.
 
 ## Summary
 

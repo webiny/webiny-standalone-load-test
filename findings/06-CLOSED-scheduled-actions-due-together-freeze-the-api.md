@@ -1,5 +1,8 @@
 # 300 scheduled actions due at the same moment get every API process OOM-killed
 
+**Closed since 6.6.0-alpha.12.** Scheduled actions run on timers instead of a worker thread each (#6222). The same scenario on alpha.12 (`20261120-125617-scenario3-mixed110`): no process killed, RSS at most 397 MB, all 300 actions ran exactly once, 0 of 59,344 requests failed.
+
+
 webiny-js `6f462b597f` and `6.6.0-alpha.10`, standalone, Postgres, two API processes (1.5 CPU,
 1 GB each).
 

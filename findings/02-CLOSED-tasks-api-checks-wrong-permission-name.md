@@ -1,5 +1,8 @@
 # The background tasks API checks a permission the admin never grants
 
+**Closed (checked 2026-12-07 on webiny-js `7dd4eb467c`).** `packages/background-tasks/src/api/graphql/checkPermissions.ts` now checks `backgroundTasks.task`, the name the Admin grants.
+
+
 webiny-js `6f462b597f`, standalone, Postgres. Not load related; found while setting up scenario 3.
 
 ## What I did
