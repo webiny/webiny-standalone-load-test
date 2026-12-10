@@ -78,8 +78,32 @@
     </div>
   </div>
 
+  <div class="row" style="margin-top: 34px;">
+    <div>
+      <h2 style="margin-top:0">Why mixed load jumps to 822 ms at 220 req/s</h2>
+      <p class="sub">alpha.16 mixed ramp, step by step. Bars: CPU of each API process, as % of one core. Line: p95 response time.</p>
+      <div class="legend">
+        <span><span class="sw" style="background:#3a3d41"></span>CPU, below one core</span>
+        <span><span class="sw" style="background:#c9773a"></span>CPU, one core full</span>
+        <span><span class="sw" style="background:#3574f0"></span>p95 response time</span>
+      </div>
+      <svg width="640" height="300" viewBox="0 0 640 300" id="sat"></svg>
+    </div>
+    <div>
+      <h2 style="margin-top:0">&nbsp;</h2>
+      <p class="sub">&nbsp;</p>
+      <div class="panel">
+        <p><b>A Node process runs its JavaScript on one CPU core.</b> Each API machine runs one process, and each request costs about 10.4 ms of that core. So one process can serve about 96 req/s.</p>
+        <p><b>At 200 req/s</b> each process gets 100 req/s and its core is just full. p95 is still 133 ms.</p>
+        <p><b>At 220 req/s</b> each process gets about 107 req/s, more than it can finish. Requests wait in a queue that grows every second. Reads and writes slow down together (get and list p95 about 810 ms), which shows the wait is in the queue, not in a slow query.</p>
+        <p><b>The database is not the limit:</b> RDS CPU was 46%, and at most 3 connections were active.</p>
+        <p><b>So:</b> run below about 80% of the breaking point (here, up to about 180 req/s). For more capacity, add API processes: each c7g.large has 2 cores, and today one of them is idle.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="foot">
-    Mixed load reaches 220 req/s on alpha.16, but its p95 there is 822 ms, close to the limit (133 ms at 200 req/s).
+    The "p95 under 1 s" cells in the table are breaking points, not operating points.
     One run per build: confirm "reads are faster" with a second run before quoting it externally.
     Raw results and notes: webiny-standalone-load-test, <code>notes/all-runs.md</code>.
   </div>
@@ -108,6 +132,41 @@
       el("text", { x: x + 22, y: y0 - bh - 6, fill: "#bcbec4", "font-size": 12.5, "text-anchor": "middle" }, v.toFixed(1));
     });
     el("text", { x: gx + 74, y: y0 + 22, fill: "#7a7e85", "font-size": 13, "text-anchor": "middle" }, label);
+  });
+
+  // Mixed ramp: req/s, CPU per process (% of one core), p95 ms.
+  const steps = [
+    [20, 15, 32], [40, 27, 34], [60, 36, 45], [80, 48, 46], [100, 57, 47], [120, 67, 53],
+    [140, 73, 62], [160, 84, 73], [180, 93, 108], [200, 103, 133], [220, 113, 822]
+  ];
+  const s2 = document.getElementById("sat");
+  const el2 = (n, a, t) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; s2.appendChild(e); return e; };
+  const L = 52, R = 590, B = 250, H = 210, cpuMax = 120, msMax = 900;
+  const bw = (R - L) / steps.length;
+  for (const v of [0, 50, 100]) {
+    const y = B - v / cpuMax * H;
+    el2("text", { x: L - 8, y: y + 4, fill: "#7a7e85", "font-size": 12, "text-anchor": "end" }, v + "%");
+  }
+  for (const v of [0, 300, 600, 900]) {
+    const y = B - v / msMax * H;
+    el2("line", { x1: L, x2: R, y1: y, y2: y, stroke: "#2b2d30" });
+    el2("text", { x: R + 8, y: y + 4, fill: "#3574f0", "font-size": 12 }, v + " ms");
+  }
+  const pts = [];
+  steps.forEach(([rps, cpu, p95], i) => {
+    const x = L + i * bw + 6, w = bw - 12, bh = cpu / cpuMax * H;
+    el2("rect", { x, y: B - bh, width: w, height: bh, rx: 3, fill: cpu >= 100 ? "#c9773a" : "#3a3d41" });
+    el2("text", { x: x + w / 2, y: B + 18, fill: "#7a7e85", "font-size": 12, "text-anchor": "middle" }, rps);
+    pts.push([x + w / 2, B - p95 / msMax * H, p95]);
+  });
+  el2("text", { x: (L + R) / 2, y: B + 38, fill: "#7a7e85", "font-size": 12, "text-anchor": "middle" }, "req/s sent to both machines");
+  const yCore = B - 100 / cpuMax * H;
+  el2("line", { x1: L, x2: R, y1: yCore, y2: yCore, stroke: "#c9773a", "stroke-width": 1.5, "stroke-dasharray": "6 4" });
+  el2("text", { x: L + 6, y: yCore - 6, fill: "#c9773a", "font-size": 12 }, "one core full");
+  el2("polyline", { points: pts.map(p => p[0] + "," + p[1]).join(" "), fill: "none", stroke: "#3574f0", "stroke-width": 2.5 });
+  pts.forEach(([x, y, v], i) => {
+    el2("circle", { cx: x, cy: y, r: 3.5, fill: "#3574f0" });
+    if (i >= 8) el2("text", { x: i === 10 ? x - 8 : x, y: y - 9, fill: "#e4e6eb", "font-size": 12.5, "font-weight": 600, "text-anchor": i === 10 ? "end" : "middle" }, v + " ms");
   });
 </script>
 </body>
