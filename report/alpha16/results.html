@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #18191a; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #bcbec4; width: 1400px; padding: 34px 40px 40px; box-sizing: border-box; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 34px 0 4px; }
+  .sub { color: #7a7e85; font-size: 13.5px; margin: 0 0 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+  .tile { background: #222426; border: 1.5px solid #2b2d30; border-radius: 10px; padding: 16px 18px; }
+  .tile.hl { background: #1d2a44; border-color: #3574f0; }
+  .big { font-size: 30px; font-weight: 650; color: #e4e6eb; }
+  .lab { font-size: 13.5px; margin-top: 6px; }
+  .note { font-size: 12.5px; color: #7a7e85; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-weight: 600; padding: 10px 12px; border-bottom: 1.5px solid #2b2d30; }
+  td { padding: 10px 12px; border-bottom: 1px solid #2b2d30; }
+  td.d { color: #7a7e85; font-size: 12.5px; }
+  .c16 { background: #1d2a44; color: #e4e6eb; font-weight: 600; border-left: 2px solid #3574f0; border-right: 2px solid #3574f0; }
+  tr:first-child .c16 { border-top: 2px solid #3574f0; }
+  tr:last-child .c16 { border-bottom: 2px solid #3574f0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .panel { background: #222426; border: 1.5px solid #2b2d30; border-radius: 10px; padding: 18px 20px; }
+  .panel p { margin: 8px 0; font-size: 14px; line-height: 1.45; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: #e4e6eb; }
+  .ok { color: #6ccf8e; font-weight: 600; }
+  .legend { display: flex; gap: 18px; font-size: 12.5px; color: #7a7e85; margin: 4px 0 6px; }
+  .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .foot { color: #7a7e85; font-size: 12.5px; margin-top: 26px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <h1>Webiny standalone load test: 6.6.0-alpha.16</h1>
+  <p class="sub">2026-12-10 · managed AWS services in eu-central-1 · 2 API machines (c7g.large) behind an ALB, RDS Postgres 17 (db.m7g.large), ElastiCache Valkey, S3 · load from k6 on a separate machine · same setup and ramps as alpha.13-15</p>
+
+  <div class="tiles">
+    <div class="tile hl"><div class="big">220 req/s</div><div class="lab">CMS reads with p95 under 1 s</div><div class="note">alpha.15: 180 req/s · p95 124 ms vs 183 ms</div></div>
+    <div class="tile hl"><div class="big">10.0 ms</div><div class="lab">API CPU per read at 180 req/s</div><div class="note">alpha.15: 10.9 ms · entry values now stored uncompressed (#6400)</div></div>
+    <div class="tile"><div class="big">0</div><div class="lab">failed requests and ALB 502s</div><div class="note">in all 5 ramps, about 307,000 requests</div></div>
+    <div class="tile"><div class="big">3,000 / 3,000</div><div class="lab">entries read back identical after upgrading from alpha.15</div><div class="note">old compressed rows and new rows work side by side</div></div>
+  </div>
+
+  <h2>Results by build</h2>
+  <p class="sub">Each cell: the highest load where p95 stayed under 1 s, then the p95 at that load. Ramps step by 20 req/s (files by 10/s). One run per build; runs of one build differ by up to one step.</p>
+  <table>
+    <tr><th>Test</th><th></th><th>alpha.13</th><th>alpha.14</th><th>alpha.15</th><th class="c16">alpha.16</th></tr>
+    <tr><td>Reads (CMS list + get)</td><td class="d">max load · p95</td><td>200 req/s · 328 ms</td><td>200 req/s · 385 ms</td><td>180 req/s · 183 ms</td><td class="c16">220 req/s · 124 ms</td></tr>
+    <tr><td>90% reads, 10% writes</td><td class="d">max load · p95</td><td>180 req/s · 202 ms</td><td>180 req/s · 235 ms</td><td>180 req/s · 369 ms</td><td class="c16">220 req/s · 822 ms</td></tr>
+    <tr><td>File downloads</td><td class="d">max downloads/s · p95, small files</td><td>80/s · 316 ms</td><td>70/s · 186 ms</td><td>80/s · 608 ms</td><td class="c16">80/s · 580 ms</td></tr>
+    <tr><td>API CPU per read</td><td class="d">at 180 req/s, both machines</td><td>11.8 ms</td><td>11.4 ms</td><td>10.9 ms</td><td class="c16">10.0 ms</td></tr>
+    <tr><td>Failed requests · ALB 502s</td><td class="d">all ramps</td><td>3 · 3</td><td>0 · 0</td><td>0 · 0</td><td class="c16">0 · 0</td></tr>
+    <tr><td>Seed 3,000 entries</td><td class="d">fresh database, through the API</td><td>54 s</td><td>57 s</td><td>80 s, 76 s</td><td class="c16">54 s</td></tr>
+  </table>
+
+  <div class="row" style="margin-top: 34px;">
+    <div>
+      <h2 style="margin-top:0">API CPU per read</h2>
+      <p class="sub">Milliseconds of API CPU per request, both machines, during each step of the read ramp. Lower is better.</p>
+      <div class="legend">
+        <span><span class="sw" style="background:#5a5e66"></span>alpha.15</span>
+        <span><span class="sw" style="background:#3574f0"></span>alpha.16, fresh database</span>
+        <span><span class="sw" style="background:#8b6fd6"></span>alpha.16 on data written by alpha.15</span>
+      </div>
+      <svg width="640" height="270" viewBox="0 0 640 270" id="chart"></svg>
+    </div>
+    <div>
+      <h2 style="margin-top:0">Upgrade from alpha.15</h2>
+      <p class="sub">alpha.16 stores entry values uncompressed. Data written by alpha.15 stays compressed in the database.</p>
+      <div class="panel">
+        <p>1. alpha.15 installed a database and seeded 3,000 entries.</p>
+        <p>2. Both builds listed every entry with all 20 fields on the same data. <span class="ok">The two results are identical</span>: same SHA-256, 3,960,000 characters of long text.</p>
+        <p>3. alpha.16 ran the read and mixed ramps on that database, writing new uncompressed rows next to the old ones. <span class="ok">0 failed requests.</span></p>
+        <p>4. On this database, reads stop at 180 req/s and CPU per read stays at the alpha.15 level. Old rows are still decompressed on every read.</p>
+        <p><b>So:</b> an upgraded project gets the CPU saving only for entries written after the upgrade.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Mixed load reaches 220 req/s on alpha.16, but its p95 there is 822 ms, close to the limit (133 ms at 200 req/s).
+    One run per build: confirm "reads are faster" with a second run before quoting it externally.
+    Raw results and notes: webiny-standalone-load-test, <code>notes/all-runs.md</code>.
+  </div>
+
+<script>
+  const data = [
+    ["100 req/s", 12.3, 10.2, 12.2],
+    ["140 req/s", 11.0, 9.6, 11.7],
+    ["180 req/s", 10.9, 10.0, 11.4]
+  ];
+  const colors = ["#5a5e66", "#3574f0", "#8b6fd6"];
+  const svg = document.getElementById("chart");
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (n, a, t) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); if (t !== undefined) e.textContent = t; svg.appendChild(e); return e; };
+  const x0 = 40, y0 = 225, h = 190, max = 14;
+  for (const v of [0, 5, 10]) {
+    const y = y0 - v / max * h;
+    el("line", { x1: x0, x2: 630, y1: y, y2: y, stroke: "#2b2d30" });
+    el("text", { x: x0 - 8, y: y + 4, fill: "#7a7e85", "font-size": 12, "text-anchor": "end" }, v + " ms");
+  }
+  data.forEach(([label, ...vals], g) => {
+    const gx = x0 + 25 + g * 195;
+    vals.forEach((v, i) => {
+      const bh = v / max * h, x = gx + i * 52;
+      el("rect", { x, y: y0 - bh, width: 44, height: bh, rx: 3, fill: colors[i] });
+      el("text", { x: x + 22, y: y0 - bh - 6, fill: "#bcbec4", "font-size": 12.5, "text-anchor": "middle" }, v.toFixed(1));
+    });
+    el("text", { x: gx + 74, y: y0 + 22, fill: "#7a7e85", "font-size": 13, "text-anchor": "middle" }, label);
+  });
+</script>
+</body>
+</html>
