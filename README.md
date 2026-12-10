@@ -3,6 +3,13 @@
 Load tests for Webiny on the standalone hosting type: Postgres, Valkey, two API processes behind
 round-robin nginx, and k6. The API is built from a `webiny-js` checkout; nothing here changes it.
 
+## Latest results: 6.6.0-alpha.16 (2026-12-10)
+
+Run on managed AWS services (`ec2-managed/`), compared with alpha.13 to alpha.15. The details and
+every run are in `notes/all-runs.md`. The picture's source is `report/alpha16/results.html`.
+
+![alpha.16 load test results](report/alpha16/results.png)
+
 ## Building the API and Admin
 
 In the `webiny-js` checkout:
