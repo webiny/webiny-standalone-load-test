@@ -707,6 +707,53 @@ On the database side, the largest single item is `EXPLAIN (FORMAT JSON)` on `web
 cache (`estimateTtlMs`) mostly misses here because k6 picks random filter values. Real traffic
 repeats filters more.
 
+## Published alpha: 6.6.0-alpha.16 on managed AWS services (2026-12-10)
+
+The same `ec2-managed/` setup and the same three ramps as alpha.13-15, with the same parameters. A
+new stack from `up.sh`, removed with `down.sh` the same day. Fresh database `webiny_alpha16`,
+installed with `scripts/install.mjs` and seeded with 3,000 entries.
+
+What changed since alpha.15 that matters here: SQL entry values are stored uncompressed (#6400), a
+get by id skips the planner estimate (#6394), and the ACO folder permissions and websockets
+connections tables are checked once per process (#6392, #6387).
+
+| | alpha.13 | alpha.14 | alpha.15 | alpha.16 |
+| --- | --- | --- | --- | --- |
+| reads | 200 req/s, 328 ms | 200 req/s, 385 ms | 180 req/s, 183 ms | 220 req/s, 124 ms |
+| mixed | 180 req/s, 202 ms | 180 req/s, 235 ms | 180 req/s, 369 ms | 220 req/s, 822 ms |
+| files | 80/s, 316 ms | 70/s, 186 ms | 80/s, 608 ms | 80/s, 580 ms |
+| API CPU per read | 11.8 ms | 11.4 ms | 10.9 ms | 10.0 ms |
+| ALB 502s | 3 | 0 | 0 | 0 |
+| seed 3,000 entries | 54 s | 57 s | 80 s | 54 s |
+
+- Reads hold one step more than alpha.13-14 and two more than alpha.15. API CPU per read is 1-2 ms
+  lower at every rate (alpha.15: 12.3 / 11.0 / 10.9 ms at 100 / 140 / 180 req/s; alpha.16: 10.2 /
+  9.6 / 10.0 ms). That fits #6400: gunzip was about 12% of read CPU on alpha.15.
+- Mixed also holds 220 req/s (214 reached), but its p95 there is 822 ms, close to the limit. At
+  200 req/s it was 133 ms.
+- Files: no change, as expected.
+- Each build has one run. Repeat runs of one build have moved by a step, so "reads better" needs a
+  second run before it is quoted.
+- alpha.15 seeded a second database in 76 s (below), and alpha.16 took 54 s. With two alpha.15 runs
+  at 80 s and 76 s, the slower alpha.15 seed looks real, and alpha.16 is back to the alpha.13-14
+  times.
+
+**Upgrade from alpha.15 (#6400).** Database `webiny_upgrade`: installed and seeded by alpha.15
+(compressed values), saved as the baseline, then the API switched to alpha.16 on it.
+
+- Every entry reads the same through both builds. I listed all 3,000 entries with all 20 fields
+  through `/cms/read`, once on alpha.15 and once on alpha.16, on the same restored baseline. The JSON
+  was identical (sha256 `40f11399743a670d...`, 3,960,000 characters of `body`).
+- Read ramp: 0 failed, and the last step under 1 s is 180 req/s at 228 ms. Mixed ramp (alpha.16
+  writes uncompressed rows next to the compressed ones): 0 failed, 180 req/s at 459 ms.
+- That is one to two steps below the fresh alpha.16 database. API CPU per read is back at the
+  alpha.15 level: 12.2 / 11.7 / 11.4 ms at 100 / 140 / 180 req/s. Rows written before alpha.16 are
+  still gunzipped on every read. An upgraded project gets the CPU saving only for entries written
+  after the upgrade, unless something rewrites the old rows.
+
+Runs: `20261210-122944-files-ramp-alpha16-1` to `20261210-131456-mixed-ramp-upgrade16-1`. The two
+6 MB snapshots are not committed; the hash above is what they matched on.
+
 ## Not done
 
 - A CPU profile on EC2 with source maps, to name the app code behind the remainder.

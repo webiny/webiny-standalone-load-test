@@ -1,0 +1,15 @@
+319 ms total,23642,0.01 ms mean,select * from "webiny_core_tenants" where "id" in ($1)
+273 ms total,23249,0.01 ms mean,select * from "webiny_core_key_value" where "scopedKey" = $1 limit $2
+65 ms total,58,1.13 ms mean,EXPLAIN (FORMAT JSON) SELECT $2 FROM "webiny_cms_search" WHERE (tok @> $1::text[])
+52 ms total,87,0.60 ms mean,update "webiny_cms_entries" set "tenant" = $1, "model_id" = $2, "id" = $3, "entry_id" = $4, "version" = $5, "wby_deleted" = $6, "data" = $7 where "tenant" = $8 and "model_id" = $9 and "id" = $10
+32 ms total,508,0.06 ms mean,select pid, usename, client_addr, client_hostname, wait_event_type, wait_event_type || $1 || wait_event as wait_event, query, datname, application_name, backend_type, trunc(extract($2 from backend_start))::integer as backend_start, query_id from pg_stat_activity w where w.state = $3 and COALESCE(w.w
+29 ms total,19,1.54 ms mean,EXPLAIN (FORMAT JSON) SELECT $3 FROM "webiny_cms_search" WHERE scope_id = $1 AND view = $2 AND ix
+26 ms total,172,0.15 ms mean,delete from "webiny_cms_search" where "scope_id" = $1 and entry_id = ANY($2::text[])
+25 ms total,13,1.95 ms mean,EXPLAIN (FORMAT JSON) SELECT $2 FROM "webiny_cms_search" WHERE (tok && $1::text[])
+19 ms total,29,0.65 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n2", "n3", "n8", "n9", "scope_id", "t1", "t10", "t11", "t12", "t17", "t18", "t2", "t22", "t23", "t26", "t3", "t4", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15
+19 ms total,15,1.25 ms mean,EXPLAIN (FORMAT JSON) SELECT $2 FROM "webiny_cms_search" WHERE scope_id = $1 AND ix
+18 ms total,29,0.63 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n18", "n2", "n3", "n8", "n9", "scope_id", "t1", "t10", "t11", "t12", "t17", "t18", "t2", "t22", "t23", "t25", "t26", "t3", "t4", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+18 ms total,27,0.66 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n3", "n8", "scope_id", "t1", "t10", "t12", "t17", "t18", "t2", "t22", "t23", "t24", "t3", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20
+17 ms total,29,0.59 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n18", "n19", "n2", "n3", "n8", "n9", "scope_id", "t1", "t10", "t11", "t12", "t17", "t18", "t2", "t22", "t23", "t25", "t26", "t3", "t4", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $1
+17 ms total,29,0.58 ms mean,insert into "webiny_cms_search" ("entry_id", "id", "ix", "n1", "n10", "n15", "n17", "n3", "n8", "scope_id", "t1", "t10", "t12", "t17", "t18", "t2", "t22", "t23", "t26", "t3", "t5", "tok", "tsv", "view") values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20
+15 ms total,101,0.15 ms mean,select state, coalesce(wait_event_type, $1), count(*) from pg_stat_activity where datname = $2 and pid <> pg_backend_pid() group by 1, 2

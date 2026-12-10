@@ -1,0 +1,263 @@
+time,state,wait_event_type,count
+12:38:24,idle,Client,2
+12:38:29,idle,,1
+12:38:29,idle,Client,7
+12:38:34,idle,Client,8
+12:38:39,idle,Client,8
+12:38:44,idle,Client,7
+12:38:44,idle in transaction,Client,1
+12:38:49,idle,Client,7
+12:38:49,idle in transaction,Client,1
+12:38:54,active,,1
+12:38:54,idle,Client,7
+12:38:59,idle,Client,4
+12:39:04,active,,1
+12:39:04,idle,Client,3
+12:39:09,idle,Client,4
+12:39:14,idle,Client,4
+12:39:19,idle,Client,4
+12:39:24,idle,Client,7
+12:39:29,idle,Client,7
+12:39:34,idle,Client,7
+12:39:39,idle,Client,7
+12:39:44,idle,Client,7
+12:39:49,idle,Client,7
+12:39:54,idle,Client,4
+12:39:59,idle,Client,3
+12:39:59,idle in transaction,Client,1
+12:40:05,idle,Client,3
+12:40:05,idle in transaction,Client,1
+12:40:10,idle,Client,3
+12:40:10,idle in transaction,Client,1
+12:40:15,idle,Client,3
+12:40:15,idle in transaction,,1
+12:40:20,active,,1
+12:40:20,idle,Client,3
+12:40:25,active,,1
+12:40:25,idle,Client,6
+12:40:30,idle,Client,8
+12:40:35,idle,Client,8
+12:40:40,idle,Client,8
+12:40:45,idle,Client,7
+12:40:45,idle in transaction,Client,1
+12:40:50,active,,1
+12:40:50,idle,Client,7
+12:40:55,idle,Client,8
+12:41:00,idle,Client,6
+12:41:05,idle,Client,5
+12:41:10,idle,Client,5
+12:41:15,idle,Client,6
+12:41:20,idle,Client,6
+12:41:25,idle,Client,6
+12:41:30,active,,1
+12:41:30,idle,Client,5
+12:41:35,active,,1
+12:41:35,idle,Client,9
+12:41:41,idle,Client,10
+12:41:46,active,,1
+12:41:46,idle,Client,11
+12:41:51,active,,1
+12:41:51,idle,Client,11
+12:41:56,idle,Client,11
+12:41:56,idle in transaction,Client,1
+12:42:01,active,,1
+12:42:01,idle,Client,11
+12:42:06,idle,Client,10
+12:42:06,idle in transaction,,1
+12:42:11,active,,1
+12:42:11,idle,Client,10
+12:42:16,active,,1
+12:42:16,idle,Client,7
+12:42:21,active,,1
+12:42:21,idle,Client,7
+12:42:26,idle,Client,8
+12:42:31,idle,Client,9
+12:42:36,idle,Client,8
+12:42:41,idle,Client,10
+12:42:41,idle in transaction,Client,1
+12:42:46,idle,Client,10
+12:42:46,idle in transaction,Client,1
+12:42:51,idle,Client,11
+12:42:56,active,,1
+12:42:56,idle,Client,10
+12:43:01,idle,Client,11
+12:43:06,idle,Client,11
+12:43:11,idle,Client,8
+12:43:17,idle,Client,7
+12:43:17,idle in transaction,,1
+12:43:22,active,,1
+12:43:22,idle,Client,7
+12:43:27,idle,Client,8
+12:43:32,active,,1
+12:43:32,idle,Client,8
+12:43:37,idle,Client,11
+12:43:37,idle in transaction,Client,1
+12:43:42,active,,1
+12:43:42,idle,Client,13
+12:43:42,idle in transaction,Client,1
+12:43:47,idle,Client,19
+12:43:47,idle in transaction,Client,1
+12:43:52,active,,2
+12:43:52,idle,Client,18
+12:43:57,idle,Client,20
+12:44:02,active,,1
+12:44:02,idle,Client,19
+12:44:07,idle,Client,20
+12:44:12,idle,Client,20
+12:44:17,idle,Client,16
+12:44:22,idle,Client,16
+12:44:27,idle,Client,12
+12:44:27,idle in transaction,Client,1
+12:44:32,active,,1
+12:44:32,idle,Client,14
+12:44:37,idle,Client,18
+12:44:42,idle,Client,17
+12:44:42,idle in transaction,,1
+12:44:47,idle,Client,18
+12:44:52,idle,Client,17
+12:44:52,idle in transaction,Client,1
+12:44:58,idle,Client,16
+12:44:58,idle in transaction,Client,2
+12:45:03,active,,1
+12:45:03,idle,Client,18
+12:45:08,active,,1
+12:45:08,idle,Client,16
+12:45:08,idle in transaction,Client,1
+12:45:13,idle,,1
+12:45:13,idle,Client,16
+12:45:13,idle in transaction,Client,1
+12:45:18,idle,Client,18
+12:45:23,idle,Client,17
+12:45:23,idle in transaction,Client,1
+12:45:28,idle,Client,18
+12:45:33,idle,Client,15
+12:45:33,idle in transaction,Client,1
+12:45:38,idle,Client,16
+12:45:38,idle in transaction,Client,1
+12:45:43,active,,1
+12:45:43,idle,Client,18
+12:45:48,idle,Client,18
+12:45:48,idle in transaction,Client,1
+12:45:53,idle,Client,19
+12:45:53,idle in transaction,Client,1
+12:45:58,idle,Client,19
+12:45:58,idle in transaction,Client,1
+12:46:03,idle,Client,18
+12:46:03,idle in transaction,Client,2
+12:46:08,active,,1
+12:46:08,idle,Client,18
+12:46:08,idle in transaction,Client,1
+12:46:13,idle,Client,17
+12:46:13,idle in transaction,Client,2
+12:46:18,idle,Client,18
+12:46:18,idle in transaction,Client,1
+12:46:23,idle,,1
+12:46:23,idle,Client,16
+12:46:23,idle in transaction,Client,2
+12:46:28,active,,1
+12:46:28,idle,Client,16
+12:46:28,idle in transaction,Client,2
+12:46:34,active,,1
+12:46:34,idle,Client,18
+12:46:34,idle in transaction,Client,1
+12:46:39,idle,Client,20
+12:46:44,idle,Client,19
+12:46:44,idle in transaction,Client,1
+12:46:49,active,,1
+12:46:49,idle,Client,18
+12:46:49,idle in transaction,Client,1
+12:46:54,idle,Client,18
+12:46:54,idle in transaction,Client,2
+12:46:59,idle,Client,19
+12:46:59,idle in transaction,Client,1
+12:47:04,idle,Client,19
+12:47:04,idle in transaction,Client,1
+12:47:09,idle,Client,20
+12:47:14,idle,Client,19
+12:47:14,idle in transaction,Client,1
+12:47:19,active,Client,1
+12:47:19,idle,Client,19
+12:47:24,active,,1
+12:47:24,idle,Client,19
+12:47:29,idle,Client,13
+12:47:29,idle in transaction,Client,7
+12:47:34,active,,1
+12:47:34,idle,Client,18
+12:47:34,idle in transaction,Client,1
+12:47:39,active,,1
+12:47:39,idle,Client,18
+12:47:39,idle in transaction,Client,1
+12:47:44,idle,Client,18
+12:47:44,idle in transaction,Client,2
+12:47:49,idle,Client,19
+12:47:49,idle in transaction,,1
+12:47:54,active,Client,1
+12:47:54,idle,Client,18
+12:47:54,idle in transaction,Client,1
+12:47:59,idle,,1
+12:47:59,idle,Client,17
+12:47:59,idle in transaction,,1
+12:47:59,idle in transaction,Client,1
+12:48:05,idle,Client,18
+12:48:05,idle in transaction,Client,2
+12:48:10,active,,1
+12:48:10,idle,Client,18
+12:48:10,idle in transaction,Client,1
+12:48:15,active,,1
+12:48:15,idle,Client,18
+12:48:15,idle in transaction,Client,1
+12:48:20,active,,1
+12:48:20,idle,Client,18
+12:48:20,idle in transaction,Client,1
+12:48:25,active,Client,1
+12:48:25,idle,Client,14
+12:48:25,idle in transaction,Client,5
+12:48:30,idle,Client,15
+12:48:30,idle in transaction,Client,5
+12:48:35,idle,,1
+12:48:35,idle,Client,17
+12:48:35,idle in transaction,Client,2
+12:48:40,active,,2
+12:48:40,idle,Client,16
+12:48:40,idle in transaction,Client,2
+12:48:45,idle,Client,16
+12:48:45,idle in transaction,Client,4
+12:48:50,idle,Client,18
+12:48:50,idle in transaction,,1
+12:48:50,idle in transaction,Client,1
+12:48:55,active,,1
+12:48:55,idle,Client,13
+12:48:55,idle in transaction,Client,6
+12:49:00,active,,1
+12:49:00,idle,Client,17
+12:49:00,idle in transaction,Client,2
+12:49:05,active,,2
+12:49:05,idle,Client,16
+12:49:05,idle in transaction,Client,2
+12:49:10,idle,Client,17
+12:49:10,idle in transaction,Client,3
+12:49:15,idle,Client,15
+12:49:15,idle in transaction,Client,5
+12:49:20,idle,Client,18
+12:49:20,idle in transaction,Client,2
+12:49:25,idle,,1
+12:49:25,idle,Client,17
+12:49:25,idle in transaction,Client,2
+12:49:30,active,,2
+12:49:30,active,LWLock,1
+12:49:30,idle,Client,15
+12:49:30,idle in transaction,Client,2
+12:49:35,active,,1
+12:49:35,idle,Client,14
+12:49:35,idle in transaction,Client,5
+12:49:41,idle,Client,14
+12:49:41,idle in transaction,Client,6
+12:49:46,idle,,1
+12:49:46,idle,Client,15
+12:49:46,idle in transaction,Client,4
+12:49:51,active,,1
+12:49:51,idle,Client,12
+12:49:51,idle in transaction,Client,7
+12:49:56,active,,1
+12:49:56,idle,Client,15
+12:49:56,idle in transaction,Client,4
